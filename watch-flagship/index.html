@@ -6,8 +6,6 @@
   <meta name="description" content="Archeval Meridian Nº 01 — An interactive 3D horology flagship featuring Calibre AR-01, exploded movement anatomy, 4.5× optical macro loupe, bespoke material configurator, and live dual-time chronometer.">
   <meta name="theme-color" content="#06080c">
   <title>Archeval — Meridian Nº 01 | Genève</title>
-  <link rel="preload" href="./assets/BodoniModa_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="./assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./src/style.css">
 </head>
 <body id="top">
@@ -44,7 +42,7 @@
     <div class="webgl-vignette"></div>
   </div>
   <!-- High-res static fallback shown only when WebGL is unavailable or reduced motion skips 3D -->
-  <img class="webgl-fallback-img" id="webgl-fallback" src="./assets/dial-fallback.webp" alt="Archeval Meridian Nº 01 18k rose gold watch with midnight sunburst dial" hidden>
+  <img class="webgl-fallback-img" id="webgl-fallback" data-src="./assets/dial-fallback.webp" alt="Archeval Meridian Nº 01 18k rose gold watch with midnight sunburst dial" hidden>
 
   <main id="main">
     <!-- CHAPTER 01: FULL-BLEED CINEMATIC HERO -->
@@ -128,7 +126,7 @@
       <div class="loupe-layout">
         <div class="loupe-stage-wrap">
           <div class="loupe-stage" id="loupe-stage" tabindex="0" role="img" aria-label="Studio macro photograph of Archeval Meridian Nº 01. Move pointer or drag to magnify.">
-            <img id="loupe-base-img" src="./assets/macro-dial.webp" width="1440" height="1080" alt="Extreme macro view of the Archeval Meridian Nº 01 midnight sunburst dial and 24-hour day-night subdial" decoding="async">
+            <img id="loupe-base-img" src="./assets/macro-dial.webp" width="1440" height="1080" loading="lazy" alt="Extreme macro view of the Archeval Meridian Nº 01 midnight sunburst dial and 24-hour day-night subdial" decoding="async">
             <div class="loupe-lens" id="loupe-lens" aria-hidden="true">
               <div class="loupe-lens-inner" id="loupe-lens-inner"></div>
               <div class="loupe-crosshair"></div>
@@ -136,7 +134,7 @@
             </div>
             <div class="loupe-hud">
               <span id="loupe-plate-code">PLATE 01 / 04</span>
-              <span id="loupe-coords">HOVER OR DRAG TO MAGNIFY</span>
+              <span id="loupe-coords">HOVER OR TAP MAGNIFY</span>
             </div>
           </div>
 
@@ -146,6 +144,7 @@
               <button type="button" data-zoom="2.5" aria-pressed="false">2.5×</button>
               <button type="button" data-zoom="4.5" aria-pressed="true">4.5×</button>
               <button type="button" data-zoom="6.5" aria-pressed="false">6.5×</button>
+              <button type="button" id="loupe-touch-toggle" class="loupe-touch-toggle" aria-pressed="false">Loupe Off</button>
             </div>
           </div>
         </div>

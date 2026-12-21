@@ -345,12 +345,14 @@ const PLATES = [
 
 let activePlate = 0;
 let zoomLevel = 4.5;
+let touchLoupeEnabled = false;
 const loupeStage = byId('loupe-stage');
 const loupeImg = byId('loupe-base-img');
 const loupeLens = byId('loupe-lens');
 const loupeLensInner = byId('loupe-lens-inner');
 const loupeMag = byId('loupe-mag');
 const loupeCoords = byId('loupe-coords');
+const loupeTouchBtn = byId('loupe-touch-toggle');
 
 function setLoupePlate(idx) {
   activePlate = idx;
@@ -374,12 +376,27 @@ $$('.plate-thumbs button').forEach(btn => {
   btn.addEventListener('click', () => setLoupePlate(Number(btn.dataset.plate)));
 });
 
-$$('.zoom-pills button').forEach(btn => {
+$$('.zoom-pills button[data-zoom]').forEach(btn => {
   btn.addEventListener('click', () => {
     zoomLevel = Number(btn.dataset.zoom);
     loupeMag.textContent = `${zoomLevel}×`;
-    $$('.zoom-pills button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    $$('.zoom-pills button[data-zoom]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
   });
+});
+
+loupeTouchBtn?.addEventListener('click', () => {
+  touchLoupeEnabled = !touchLoupeEnabled;
+  loupeTouchBtn.setAttribute('aria-pressed', String(touchLoupeEnabled));
+  loupeTouchBtn.textContent = touchLoupeEnabled ? 'Loupe On' : 'Loupe Off';
+  loupeStage.classList.toggle('is-touch-loupe-on', touchLoupeEnabled);
+  if (!touchLoupeEnabled) {
+    loupeStage.classList.remove('is-magnifying');
+    loupeCoords.textContent = 'HOVER OR TAP MAGNIFY';
+  } else {
+    const r = loupeStage.getBoundingClientRect();
+    loupeStage.classList.add('is-magnifying');
+    moveLoupe(r.left + r.width * 0.5, r.top + r.height * 0.45);
+  }
 });
 
 function moveLoupe(clientX, clientY) {
@@ -405,26 +422,25 @@ function moveLoupe(clientX, clientY) {
 }
 
 loupeStage.addEventListener('pointerenter', e => {
+  if (e.pointerType !== 'mouse') return;
   loupeStage.classList.add('is-magnifying');
   moveLoupe(e.clientX, e.clientY);
 });
 loupeStage.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' && !touchLoupeEnabled) return;
   if (!loupeStage.classList.contains('is-magnifying')) return;
   moveLoupe(e.clientX, e.clientY);
 });
 loupeStage.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' && !touchLoupeEnabled) return;
   loupeStage.setPointerCapture?.(e.pointerId);
   loupeStage.classList.add('is-magnifying');
   moveLoupe(e.clientX, e.clientY);
 });
-loupeStage.addEventListener('pointerleave', () => {
+loupeStage.addEventListener('pointerleave', e => {
+  if (e.pointerType !== 'mouse') return;
   loupeStage.classList.remove('is-magnifying');
-  loupeCoords.textContent = 'HOVER OR DRAG TO MAGNIFY';
-});
-loupeStage.addEventListener('pointerup', e => {
-  if (e.pointerType !== 'mouse') {
-    loupeStage.classList.remove('is-magnifying');
-  }
+  loupeCoords.textContent = 'HOVER OR TAP MAGNIFY';
 });
 
 /* -------------------------------------------------------------------------- */
@@ -476,8 +492,8 @@ try {
 
 if (!renderer) {
   backdrop.hidden = true;
+  if (fallbackImg.dataset.src) fallbackImg.src = fallbackImg.dataset.src;
   fallbackImg.hidden = false;
-  // Still drive escapement canvas smoothly
   const clock = new THREE.Clock();
   const loopFallback = () => {
     drawEscapement(clock.getElapsedTime());
@@ -485,7 +501,8 @@ if (!renderer) {
   };
   loopFallback();
 } else {
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const getPixelRatio = () => Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
+  renderer.setPixelRatio(getPixelRatio());
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.24;
@@ -495,8 +512,57 @@ if (!renderer) {
   const envRT = createStudioEnvironment(renderer);
   scene.environment = envRT.texture;
 
-  const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.1, 60);
-  camera.position.set(0, 0.15, 9.6);
+  const FOV_DEG = 32;
+  const camera = new THREE.PerspectiveCamera(FOV_DEG, window.innerWidth / window.innerHeight, 0.1, 60);
+  camera.position.set(0, 0.12, 11.2);
+
+  // Convert a normalized screen position (0..1 left-to-right, 0..1 top-to-bottom) to world XY at camera distance camZ
+  function screenToWorld(sx, sy, camZ) {
+    const vRad = (FOV_DEG * Math.PI) / 180;
+    const visH = 2 * Math.tan(vRad / 2) * camZ;
+    const visW = visH * (window.innerWidth / Math.max(1, window.innerHeight));
+    return {
+      x: (sx - 0.5) * visW,
+      y: (0.5 - sy) * visH,
+      visW,
+      visH,
+    };
+  }
+
+  function heroSlot(explode = 0) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const desk = w >= 960;
+    if (desk) {
+      // Scale distance gently for narrower/shorter laptops so lugs & crown never crop
+      const camZ = (explode ? 12.6 : 10.6) * (h < 760 ? 1.08 : 1.0);
+      const pos = screenToWorld(explode ? 0.72 : 0.73, 0.50, camZ);
+      return { x: pos.x, y: pos.y, camZ };
+    }
+    // Mobile / tablet: park the watch cleanly in the upper safe zone ABOVE the headline text!
+    const aspect = w / Math.max(1, h);
+    const camZ = (explode ? 17.6 : 14.8) * (aspect < 0.52 ? 1.05 : 0.92);
+    const pos = screenToWorld(0.5, w <= 560 ? 0.28 : 0.30, camZ);
+    return { x: pos.x, y: pos.y, camZ };
+  }
+
+  function configSlot(explode = 0) {
+    const slot = byId('config-stage-slot');
+    const desk = window.innerWidth >= 960;
+    if (slot) {
+      const r = slot.getBoundingClientRect();
+      const barReserve = desk ? 76 : 64;
+      const sx = desk ? Math.min(0.28, (r.left + r.width * 0.46) / window.innerWidth) : 0.5;
+      const sy = (r.top + Math.max(100, (r.height - barReserve) * 0.48)) / window.innerHeight;
+      const camZ = desk
+        ? (explode ? 14.5 : 12.6) * (window.innerHeight < 760 ? 1.12 : 1.0)
+        : (explode ? 20.6 : 18.6);
+      const safeSy = desk ? 0.45 : Math.max(0.22, Math.min(0.38, sy));
+      const pos = screenToWorld(desk ? Math.max(0.22, sx) : 0.5, safeSy, camZ);
+      return { x: pos.x, y: pos.y, camZ };
+    }
+    return heroSlot(explode);
+  }
 
   // Sculpted atelier lighting
   const keyLight = new THREE.DirectionalLight(0xfff0dc, 2.8);
@@ -515,37 +581,51 @@ if (!renderer) {
   rearFill.position.set(-1.5, 2, -6);
   scene.add(rearFill);
 
-  const subtleFill = new THREE.AmbientLight(0xd9e4f5, 0.32);
+  const subtleFill = new THREE.AmbientLight(0xd9e4f5, 0.34);
   scene.add(subtleFill);
 
   watchAPI = buildWatchModel();
   scene.add(watchAPI.root);
 
-  // OrbitControls (only active in Free Inspect mode!)
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
   controls.enablePan = false;
   controls.minDistance = 3.2;
-  controls.maxDistance = 12.8;
+  controls.maxDistance = 14.5;
   controls.enabled = false;
 
-  // Target animated rig state driven smoothly by GSAP ScrollTrigger or Configurator presets
+  const h0 = heroSlot(0);
   const rig = {
-    x: isDesktop() ? 2.1 : 0,
-    y: isDesktop() ? 0.05 : 2.15,
+    x: h0.x,
+    y: h0.y,
     rotX: 0.14,
     rotY: -0.28,
     rotZ: 0.04,
-    camZ: isDesktop() ? 11.2 : 16.0,
+    camZ: h0.camZ,
     explode: 0,
     lightAngle: 0,
   };
 
   let inspecting = false;
   let configActive = false;
+  let currentCamPreset = 'front';
   let pointerX = 0;
   let pointerY = 0;
+
+  // Performance: pause GPU render loops completely when sections are off-screen / occluded!
+  const visibleMap = { overview: true, story: false, configure: false, worldtime: false };
+  const sectionObs = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.target.id in visibleMap) visibleMap[e.target.id] = e.isIntersecting;
+    }
+    const need3D = inspecting || visibleMap.overview || visibleMap.story || visibleMap.configure;
+    backdrop.classList.toggle('is-paused', !need3D);
+  }, { threshold: 0.01 });
+  ['overview', 'story', 'configure', 'worldtime'].forEach(id => {
+    const el = byId(id);
+    if (el) sectionObs.observe(el);
+  });
 
   window.addEventListener('pointermove', e => {
     pointerX = (e.clientX / window.innerWidth) * 2 - 1;
@@ -555,13 +635,13 @@ if (!renderer) {
   function applyRig() {
     watchAPI.root.position.set(rig.x, rig.y, 0);
     watchAPI.root.rotation.set(
-      rig.rotX + (inspecting ? 0 : pointerY * 0.05),
-      rig.rotY + (inspecting ? 0 : pointerX * 0.08),
+      rig.rotX + (inspecting ? 0 : pointerY * 0.04),
+      rig.rotY + (inspecting ? 0 : pointerX * 0.06),
       rig.rotZ
     );
     watchAPI.setExplode(rig.explode);
     if (!inspecting) {
-      camera.position.set(0, 0.12, rig.camZ);
+      camera.position.set(0, 0.0, rig.camZ);
       camera.lookAt(0, 0, 0);
     }
     keyLight.position.set(
@@ -571,14 +651,15 @@ if (!renderer) {
     );
   }
 
-  // Smooth Camera Preset helper (used in Configurator & Free Inspect HUD)
   function animatePreset(name) {
-    const desk = isDesktop();
+    currentCamPreset = name;
+    const isExp = name === 'explode';
+    const slot = configSlot(isExp ? 1 : 0);
     const presets = {
-      front: { x: desk ? -2.05 : 0, y: desk ? 0.55 : 1.75, rotX: 0.05, rotY: 0, rotZ: 0, camZ: desk ? 11.8 : 15.2, explode: 0 },
-      angle: { x: desk ? -2.05 : 0, y: desk ? 0.55 : 1.75, rotX: 0.24, rotY: -0.62, rotZ: 0.05, camZ: desk ? 11.4 : 14.8, explode: 0 },
-      back: { x: desk ? -2.05 : 0, y: desk ? 0.55 : 1.75, rotX: 0.10, rotY: Math.PI, rotZ: 0, camZ: desk ? 10.6 : 13.6, explode: 0 },
-      explode: { x: desk ? -2.05 : 0, y: desk ? 0.55 : 1.75, rotX: 0.34, rotY: -0.82, rotZ: 0.08, camZ: desk ? 13.4 : 16.4, explode: 1 },
+      front: { x: slot.x, y: slot.y, rotX: 0.05, rotY: 0, rotZ: 0, camZ: slot.camZ, explode: 0 },
+      angle: { x: slot.x, y: slot.y, rotX: 0.24, rotY: -0.62, rotZ: 0.05, camZ: slot.camZ * 0.96, explode: 0 },
+      back: { x: slot.x, y: slot.y, rotX: 0.10, rotY: Math.PI, rotZ: 0, camZ: slot.camZ * 0.90, explode: 0 },
+      explode: { x: slot.x, y: slot.y, rotX: 0.34, rotY: -0.82, rotZ: 0.08, camZ: slot.camZ, explode: 1 },
     };
     const p = presets[name];
     if (!p) return;
@@ -586,26 +667,28 @@ if (!renderer) {
     $$('[data-cam]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cam === name)));
     if (inspecting) {
       gsap.to(rig, { explode: p.explode, duration: 0.85, ease: 'power3.out' });
-      const targetPos = name === 'back' ? [0, 0.2, -7.8] : name === 'explode' ? [4.6, 2.3, 9.8] : name === 'angle' ? [3.6, 1.5, 8.2] : [0, 0.15, 9.6];
+      const targetPos = name === 'back' ? [0, 0.2, -7.8] : name === 'explode' ? [4.6, 2.3, 10.2] : name === 'angle' ? [3.6, 1.5, 8.6] : [0, 0.15, 9.8];
       gsap.to(camera.position, { x: targetPos[0], y: targetPos[1], z: targetPos[2], duration: 1.0, ease: 'power3.inOut' });
     } else {
-      gsap.to(rig, { ...p, duration: 1.05, ease: 'power3.inOut', overwrite: 'auto' });
+      gsap.to(rig, { ...p, duration: 0.95, ease: 'power3.inOut', overwrite: 'auto' });
     }
   }
 
   function enterInspect(initialAngle = null) {
     inspecting = true;
+    backdrop.classList.remove('is-paused');
     document.body.classList.add('is-inspecting');
     backdrop.classList.add('is-interactive');
     inspectHud.hidden = false;
     inspectToggleBtn?.setAttribute('aria-pressed', 'true');
     controls.enabled = true;
 
-    gsap.to(rig, { x: 0, y: 0, rotX: 0, rotY: 0, rotZ: 0, duration: 0.75, ease: 'power3.out', overwrite: 'auto' });
+    gsap.to(rig, { x: 0, y: 0, rotX: 0, rotY: 0, rotZ: 0, duration: 0.7, ease: 'power3.out', overwrite: 'auto' });
+    const dist = window.innerWidth < 768 ? 11.4 : 9.2;
     if (initialAngle === 'back') {
-      gsap.to(camera.position, { x: 0, y: 0.2, z: -8.0, duration: 0.9, ease: 'power3.inOut' });
+      gsap.to(camera.position, { x: 0, y: 0.2, z: -dist * 0.88, duration: 0.85, ease: 'power3.inOut' });
     } else {
-      gsap.to(camera.position, { x: 1.6, y: 0.6, z: 9.2, duration: 0.9, ease: 'power3.inOut' });
+      gsap.to(camera.position, { x: 1.4, y: 0.5, z: dist, duration: 0.85, ease: 'power3.inOut' });
     }
     controls.target.set(0, 0, 0);
   }
@@ -618,6 +701,7 @@ if (!renderer) {
     inspectToggleBtn?.setAttribute('aria-pressed', 'false');
     controls.enabled = false;
     ScrollTrigger.refresh();
+    if (configActive) animatePreset(currentCamPreset);
   }
 
   byId('hero-inspect-btn')?.addEventListener('click', () => enterInspect('front'));
@@ -647,6 +731,7 @@ if (!renderer) {
         start: 'top top',
         end: 'bottom bottom',
         scrub: 0.15,
+        invalidateOnRefresh: true,
         onUpdate: self => {
           if (inspecting) return;
           const p = self.progress;
@@ -660,60 +745,67 @@ if (!renderer) {
     // Beat 0: Macro sweep across dial & sapphire
     storyTL
       .to(rig, {
-        x: () => (isDesktop() ? 2.15 : 0),
-        y: () => (isDesktop() ? -0.08 : 1.05),
+        x: () => heroSlot(0).x,
+        y: () => heroSlot(0).y,
         rotX: -0.18,
         rotY: -0.45,
         rotZ: -0.04,
-        camZ: () => (isDesktop() ? 8.2 : 11.4),
+        camZ: () => (isDesktop() ? 8.4 : heroSlot(0).camZ * 0.85),
         explode: 0,
         lightAngle: 1.2,
         duration: 0.9,
         ease: 'power2.inOut',
       }, 0)
-      .fromTo(beats[0], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.18 }, 0.02)
-      .to(beats[0], { opacity: 0, y: -20, duration: 0.16 }, 0.78)
+      .fromTo(beats[0], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.18 }, 0.02)
+      .to(beats[0], { opacity: 0, y: -16, duration: 0.16 }, 0.78)
 
       // Beat 1: Exploded 7-layer Anatomy Cutaway!
       .to(rig, {
-        x: () => (isDesktop() ? 2.45 : 0),
-        y: () => (isDesktop() ? 0.0 : 1.05),
+        x: () => heroSlot(1).x,
+        y: () => heroSlot(1).y,
         rotX: 0.32,
         rotY: -0.78,
         rotZ: 0.10,
-        camZ: () => (isDesktop() ? 12.6 : 16.0),
+        camZ: () => heroSlot(1).camZ,
         explode: 1,
         lightAngle: 2.3,
         duration: 0.85,
         ease: 'power2.inOut',
       }, 0.95)
-      .fromTo(beats[1], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.18 }, 1.05)
-      .to(beats[1], { opacity: 0, y: -20, duration: 0.16 }, 1.92)
+      .fromTo(beats[1], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.18 }, 1.05)
+      .to(beats[1], { opacity: 0, y: -16, duration: 0.16 }, 1.92)
 
       // Beat 2: Seamless 180° Flip to Live Calibre AR-01 Caseback!
       .to(rig, {
-        x: () => (isDesktop() ? 2.1 : 0),
-        y: () => (isDesktop() ? 0.0 : 1.05),
+        x: () => heroSlot(0).x,
+        y: () => heroSlot(0).y,
         rotX: 0.10,
         rotY: Math.PI - 0.14,
         rotZ: 0,
-        camZ: () => (isDesktop() ? 9.6 : 12.6),
+        camZ: () => (isDesktop() ? 9.6 : heroSlot(0).camZ * 0.92),
         explode: 0,
         lightAngle: 3.6,
         duration: 0.9,
         ease: 'power2.inOut',
       }, 2.10)
-      .fromTo(beats[2], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.18 }, 2.25);
+      .fromTo(beats[2], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.18 }, 2.25);
 
     ScrollTrigger.create({
       trigger: '#configure',
-      start: 'top 75%',
-      end: 'bottom 25%',
+      start: 'top 80%',
+      end: 'bottom 15%',
       onEnter: () => {
         configActive = true;
-        if (!inspecting) animatePreset('front');
+        if (!inspecting) animatePreset(currentCamPreset);
+      },
+      onEnterBack: () => {
+        configActive = true;
+        if (!inspecting) animatePreset(currentCamPreset);
       },
       onLeaveBack: () => {
+        configActive = false;
+      },
+      onLeave: () => {
         configActive = false;
       },
     });
@@ -727,40 +819,64 @@ if (!renderer) {
     const h = window.innerHeight;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(getPixelRatio());
     renderer.setSize(w, h);
-    if (!inspecting && configActive) animatePreset('front');
+    if (!inspecting) {
+      if (configActive) {
+        animatePreset(currentCamPreset);
+      } else if (window.scrollY < h * 0.5) {
+        const hs = heroSlot(0);
+        rig.x = hs.x;
+        rig.y = hs.y;
+        rig.camZ = hs.camZ;
+      }
+    }
     ScrollTrigger.refresh();
   });
 
-  /* --- SINGLE MASTER RENDER LOOP --- */
+  /* --- SINGLE MASTER RENDER LOOP (Auto-sleeps when offscreen!) --- */
   let lastScroll = window.scrollY;
   let lastTime = performance.now();
   const clock = new THREE.Clock();
 
   function frame(now) {
     requestAnimationFrame(frame);
+    if (document.hidden) return;
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
     const elapsed = clock.getElapsedTime();
 
-    const scrollVel = (window.scrollY - lastScroll) / Math.max(dt, 0.008);
-    lastScroll = window.scrollY;
+    const need3D = inspecting || visibleMap.overview || visibleMap.story || visibleMap.configure;
+    if (need3D) {
+      const scrollVel = (window.scrollY - lastScroll) / Math.max(dt, 0.008);
+      lastScroll = window.scrollY;
 
-    // Keep live watch hands synchronized with World-Time Lab selected zone & offset!
-    const liveDate = currentClockDate();
-    const selOff = getTzOffsetMin(ZONES[selectedZone].tz, liveDate);
-    const homeOff = getTzOffsetMin(ZONES[0].tz, liveDate);
-    watchAPI.updateTime(liveDate, selOff, homeOff);
-    watchAPI.updateMechanics(elapsed, dt, scrollVel);
+      const liveDate = currentClockDate();
+      const selOff = getTzOffsetMin(ZONES[selectedZone].tz, liveDate);
+      const homeOff = getTzOffsetMin(ZONES[0].tz, liveDate);
+      watchAPI.updateTime(liveDate, selOff, homeOff);
+      watchAPI.updateMechanics(elapsed, dt, scrollVel);
 
-    if (inspecting) {
-      controls.update();
-    } else {
-      applyRig();
+      if (inspecting) {
+        controls.update();
+      } else {
+        if (configActive && window.innerWidth < 960) {
+          const slot = byId('config-stage-slot');
+          if (slot) {
+            const r = slot.getBoundingClientRect();
+            const sy = (r.top + (r.height - 74) * 0.5) / window.innerHeight;
+            rig.y = screenToWorld(0.5, sy, rig.camZ).y;
+            rig.x = 0;
+          }
+        }
+        applyRig();
+      }
+      renderer.render(scene, camera);
     }
 
-    renderer.render(scene, camera);
-    drawEscapement(elapsed);
+    if (visibleMap.worldtime) {
+      drawEscapement(elapsed);
+    }
   }
   requestAnimationFrame(frame);
 }

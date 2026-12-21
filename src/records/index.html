@@ -1,21 +1,134 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Side B Club — Listening room</title><link rel="stylesheet" href="deck.css"><script defer src="club.js"></script></head>
-<body><header><a href="../index.html">← Index</a><b>◉ Side B Club</b><a id="counter" href="#crate">Saved (0)</a></header>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Side B Club — late-night independent record crate and tactile Web Audio listening bar.">
+<title>Side B Club — Listening bar</title>
+<link rel="stylesheet" href="deck.css">
+<script defer src="club.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> Index</a>
+  <div class="brand-mark">
+    <span class="cue-led" aria-hidden="true"></span>
+    <b class="wordmark">Side B Club</b>
+    <span class="status-pill" id="on-air">Standby</span>
+  </div>
+  <a id="counter" class="saved-link" href="#crate">Saved (0)</a>
+</header>
+
 <main>
-<section id="deck">
-<div class="sleeve"><div class="vinyl"></div><img id="art" src="lp0.webp" alt="Echo Cut record sleeve"></div>
-<div class="notes"><small id="serial"></small>
-<div aria-live="polite"><h1 id="title"></h1><strong id="artist"></strong></div>
-<p id="liner"></p>
-<div class="controls"><button id="play">▶ Play sample</button><button id="keep">+ Save</button></div>
-<progress max="16" value="0" aria-label="Preview progress"></progress>
-<div class="controls"><button id="prev" aria-label="Previous record">←</button><span id="position"></span><button id="next" aria-label="Next record">→</button></div>
-<p role="status" id="notice"></p></div>
-</section>
-<section id="crate"><div class="bar"><h2>The crates</h2><label>Browse <select id="filter"><option>All records</option><option>Electronic</option><option>Ambient</option><option>Breaks</option><option>Saved</option></select></label></div>
-<div id="albums"></div>
-<button id="download" disabled>Download saved list (.txt) ↓</button>
-<p>Your picks stay in this tab. Download the list to keep them.</p></section>
+  <section id="deck" class="turntable-stage" aria-label="Listening deck">
+    <div class="platter-wrap">
+      <div class="sleeve" id="sleeve-box">
+        <div class="vinyl" id="vinyl-disc" aria-hidden="true">
+          <div class="vinyl-grooves"></div>
+          <div class="vinyl-label" id="vinyl-label">
+            <span class="label-cat" id="label-cat">SB–001</span>
+            <span class="label-rpm">33⅓</span>
+          </div>
+          <div class="vinyl-spindle"></div>
+        </div>
+        <img id="art" src="lp0.webp" alt="Echo Cut record sleeve">
+        <!-- Pivoting tonearm cueing visual -->
+        <div class="tonearm" aria-hidden="true">
+          <div class="arm-base"></div>
+          <div class="arm-rod"></div>
+          <div class="arm-head"></div>
+        </div>
+      </div>
+      <div class="platter-caption">
+        <span>33⅓ RPM · Direct-drive preview</span>
+        <span id="key-hint">Space to play · ← / → flip</span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <small id="serial" class="meta-serial"></small>
+      <div class="title-block" aria-live="polite">
+        <h1 id="title"></h1>
+        <strong id="artist"></strong>
+      </div>
+      <ul class="mood-tags" id="mood-tags" aria-label="Record mood"></ul>
+      <p id="liner" class="liner-copy"></p>
+
+      <div class="transport">
+        <div class="controls primary-controls">
+          <button type="button" id="play" aria-pressed="false">▶ Play sample</button>
+          <button type="button" id="keep" aria-pressed="false">+ Save</button>
+        </div>
+
+        <div class="meter-row">
+          <progress max="16" value="0" aria-label="Preview progress"></progress>
+          <div class="time-row">
+            <span id="elapsed">00:00</span>
+            <div class="vu" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span>00:16</span>
+          </div>
+        </div>
+
+        <div class="volume-row">
+          <label for="gain">Output</label>
+          <input id="gain" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Output volume">
+          <span id="gain-val">80%</span>
+        </div>
+
+        <div class="controls pager-controls">
+          <button type="button" id="prev" aria-label="Previous record">← Prev</button>
+          <span id="position" class="position-readout"></span>
+          <button type="button" id="next" aria-label="Next record">Next →</button>
+        </div>
+      </div>
+
+      <p role="status" aria-live="polite" id="notice"></p>
+    </div>
+  </section>
+
+  <section id="crate" class="crates-section" aria-label="Record crates">
+    <div class="bar">
+      <div>
+        <small class="crate-eyebrow">Six independent pressings · Synth sketches</small>
+        <h2>The crates</h2>
+      </div>
+      <div class="filter-controls">
+        <div class="mood-pills" role="group" aria-label="Filter by mood">
+          <button type="button" class="pill active" data-mood="All" aria-pressed="true">All moods</button>
+          <button type="button" class="pill" data-mood="Late-night" aria-pressed="false">Late-night</button>
+          <button type="button" class="pill" data-mood="Kinetic" aria-pressed="false">Kinetic</button>
+          <button type="button" class="pill" data-mood="Deep focus" aria-pressed="false">Deep focus</button>
+        </div>
+        <label class="select-wrap">
+          <span>Genre</span>
+          <select id="filter" aria-label="Browse by genre">
+            <option>All records</option>
+            <option>Electronic</option>
+            <option>Ambient</option>
+            <option>Breaks</option>
+            <option>Saved</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div id="albums" class="sleeve-grid"></div>
+
+    <div class="export-bar">
+      <div class="export-copy">
+        <strong id="export-summary">0 records saved to crate</strong>
+        <p>Your picks stay in this tab. Download the list to keep them.</p>
+      </div>
+      <button type="button" id="download" disabled>Download saved list (.txt) <span aria-hidden="true">↓</span></button>
+    </div>
+  </section>
 </main>
-<footer>Six fictional releases · Original 16-second synth sketches · Independent concept by Sarthak Khedkar <a href="../index.html">Studio index ↑</a></footer>
-</body></html>
+
+<footer class="site-footer">
+  <span>Six fictional releases · Original 16-second synth sketches · Independent concept by Sarthak Khedkar</span>
+  <a href="../index.html">Studio index <span aria-hidden="true">↑</span></a>
+</footer>
+</body>
+</html>

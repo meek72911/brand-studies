@@ -3,81 +3,166 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#181635">
-  <meta name="description" content="Lumen Ferry, a tiny turn-based game about collecting drifting lights and navigating the islands before dawn.">
-  <title>Lumen Ferry — A midnight puzzle voyage</title>
+  <meta name="theme-color" content="#07131f">
+  <meta name="description" content="Lumen Ferry — a nocturnal harbour CRT pixel-art puzzle game about gathering drifting lights and guiding them home before dawn.">
+  <title>Lumen Ferry — A nocturnal harbour puzzle</title>
   <link rel="stylesheet" href="harbor.css">
   <script defer src="scenery.js"></script>
   <script defer src="voyage.js"></script>
 </head>
 <body>
+  <div class="crt-overlay" aria-hidden="true"></div>
   <main>
     <section id="harbor" aria-label="Lumen Ferry">
       <div class="world" aria-hidden="true">
-        <canvas id="sky"></canvas><canvas id="ferry" width="64" height="43"></canvas>
+        <canvas id="sky"></canvas>
+        <canvas id="ferry" width="64" height="43"></canvas>
       </div>
+
       <header>
-        <a href="../index.html">← Studio index</a>
+        <a class="nav-brand" href="../index.html">← Studio index</a>
         <div class="options">
           <a href="#charts" id="chart-link">Charts</a>
-          <button id="sound" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M1 6h3V4h2V2h2v12H6v-2H4v-2H1Zm9-1h2v6h-2zm3-2h2v10h-2z"/></svg><span>Sound off</span></button>
+          <button id="crt-toggle" aria-pressed="true" title="Toggle CRT scanlines">
+            <span class="dot" aria-hidden="true"></span><span>CRT on</span>
+          </button>
+          <button id="sound" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M1 6h3V4h2V2h2v12H6v-2H4v-2H1Zm9-1h2v6h-2zm3-2h2v10h-2z"/></svg>
+            <span>Sound off</span>
+          </button>
         </div>
       </header>
+
       <div class="welcome" id="home">
-        <div class="kicker"><span>✦</span> A midnight puzzle voyage</div>
-        <h1><span class="reader">Lumen Ferry</span><svg id="title" aria-hidden="true" viewBox="0 0 46 23" shape-rendering="crispEdges"></svg></h1>
-        <p>Gather the wandering lights.<br>Bring them home before dawn.</p>
+        <div class="kicker"><span>✦</span> A nocturnal harbour puzzle</div>
+        <h1>
+          <span class="reader">Lumen Ferry</span>
+          <svg id="title" aria-hidden="true" viewBox="0 0 46 23" shape-rendering="crispEdges"></svg>
+        </h1>
+        <p class="tagline">Gather the wandering lights.<br>Steer home through the reefs before dawn.</p>
+        <div class="hero-telemetry" aria-hidden="true">
+          <span>3 HARBOURS</span>
+          <span>·</span>
+          <span>TURN-BASED</span>
+          <span>·</span>
+          <span>NO TIMER</span>
+        </div>
         <div class="choices">
           <button class="primary" id="start"><span aria-hidden="true">▶</span> <span id="start-label">Play now</span></button>
           <button class="minor" id="learn">How to play</button>
         </div>
       </div>
+
       <div id="try" hidden>
         <section class="console" aria-labelledby="level">
-          <div class="bar"><button id="leave">← Menu</button><strong id="level"></strong><button id="help" aria-label="How to play">?</button></div>
-          <div class="stats"><span id="ledger"></span><span id="count"></span></div>
-          <div id="board" tabindex="0" role="group" aria-label="Harbor puzzle board" aria-describedby="instructions result">
-            <canvas id="ocean" width="256" height="192" aria-hidden="true"></canvas>
-            <div id="tiles" aria-hidden="true"></div>
-            <div id="ship" aria-hidden="true"></div>
-          </div>
-          <p id="instructions" class="reader">Move with the arrow keys. Collect every glowing light then return to the striped lighthouse. Avoid reefs. Ask for a hint to learn the next move.</p>
-          <p id="result" role="status"></p>
-          <div class="controls">
-            <div class="edits"><button id="undo">Undo</button><button id="reset">Restart</button></div>
-            <div class="pad">
-              <button data-move="up" aria-label="Up">↑</button>
-              <button data-move="left" aria-label="Left">←</button>
-              <button data-move="down" aria-label="Down">↓</button>
-              <button data-move="right" aria-label="Right">→</button>
+          <div class="rivet rivet-tl" aria-hidden="true"></div>
+          <div class="rivet rivet-tr" aria-hidden="true"></div>
+          <div class="rivet rivet-bl" aria-hidden="true"></div>
+          <div class="rivet rivet-br" aria-hidden="true"></div>
+
+          <div class="bar">
+            <button id="leave" class="instrument-btn">← Menu</button>
+            <div class="level-heading">
+              <span class="level-code" id="level-code">CH-01</span>
+              <strong id="level">Candle Bay</strong>
             </div>
-            <div class="edits"><button id="hint">Hint</button></div>
+            <button id="help" class="instrument-btn icon-btn" aria-label="How to play">?</button>
+          </div>
+
+          <nav class="level-pills" aria-label="Select harbour">
+            <button type="button" data-jump="0" id="pill-0">01</button>
+            <button type="button" data-jump="1" id="pill-1">02</button>
+            <button type="button" data-jump="2" id="pill-2">03</button>
+          </nav>
+
+          <div class="readout-strip">
+            <div class="readout-group">
+              <span class="readout-label">LIGHTS</span>
+              <div class="pip-row" id="pips" aria-hidden="true"></div>
+              <span id="ledger" aria-live="polite"></span>
+            </div>
+            <div class="readout-group right">
+              <span class="readout-label">ROUTE</span>
+              <span id="count" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="board-bezel">
+            <div id="board" tabindex="0" role="group" aria-label="Harbor puzzle board" aria-describedby="instructions result">
+              <canvas id="ocean" width="256" height="192" aria-hidden="true"></canvas>
+              <div id="tiles" aria-hidden="true"></div>
+              <div id="hint-marker" aria-hidden="true" hidden></div>
+              <div id="ship" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <p id="instructions" class="reader">Move with the arrow keys or WASD. Collect every glowing light then return to the striped lighthouse. Avoid reefs. Press H for a hint, Z to undo, or R to replay.</p>
+          <p id="result" role="status" aria-live="polite"></p>
+
+          <div class="controls">
+            <div class="edits">
+              <button id="undo" class="action-btn"><span>Undo</span><kbd>Z</kbd></button>
+              <button id="reset" class="action-btn"><span>Replay</span><kbd>R</kbd></button>
+            </div>
+            <div class="pad" role="group" aria-label="Directional controls">
+              <button data-move="up" aria-label="Move up">↑</button>
+              <button data-move="left" aria-label="Move left">←</button>
+              <button data-move="down" aria-label="Move down">↓</button>
+              <button data-move="right" aria-label="Move right">→</button>
+            </div>
+            <div class="edits">
+              <button id="hint" class="action-btn hint-btn"><span>Hint</span><kbd>H</kbd></button>
+              <button id="menu-charts" class="action-btn"><span>Charts</span><kbd>C</kbd></button>
+            </div>
+          </div>
+
+          <div class="kbd-hints" aria-hidden="true">
+            <span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> / <kbd>WASD</kbd> Steer</span>
+            <span><kbd>Z</kbd> Undo</span>
+            <span><kbd>H</kbd> Hint</span>
+            <span><kbd>R</kbd> Replay</span>
           </div>
         </section>
       </div>
     </section>
-    <section id="charts">
-      <div class="chart-head"><div><div class="kicker"><span>✦</span> Captain’s log</div><h2>The night route</h2></div><p id="progress"></p></div>
+
+    <section id="charts" aria-labelledby="charts-title">
+      <div class="chart-head">
+        <div>
+          <div class="kicker"><span>✦</span> Captain’s log</div>
+          <h2 id="charts-title">The night route</h2>
+        </div>
+        <p id="progress" aria-live="polite"></p>
+      </div>
       <div id="ports"></div>
       <p id="saved"></p>
     </section>
   </main>
-  <footer><span>Lumen Ferry · Independent game concept by Sarthak Khedkar</span><a href="../index.html">← Studio index</a></footer>
+
+  <footer>
+    <span>Lumen Ferry · Independent game concept by Sarthak Khedkar</span>
+    <a href="../index.html">← Studio index</a>
+  </footer>
+
   <dialog id="manual" aria-labelledby="manual-title">
     <div class="kicker"><span>✦</span> Field guide</div>
     <h2 id="manual-title">How to play</h2>
-    <div class="rule"><div id="lamp-icon"></div><p>Collect every golden light. One move takes you one square.</p></div>
-    <div class="rule"><div id="rock-icon"></div><p>Steer around dark reefs. Arrow keys, WASD and the on-screen pad all work.</p></div>
-    <div class="rule"><div id="dock-icon"></div><p>Dock at the lighthouse with all the lights. Match the shortest route to earn a star.</p></div>
-    <p>There’s no timer. Undo a move or ask for a hint at any time.</p>
+    <div class="rule"><div id="lamp-icon"></div><p>Collect every warm golden light. Each move sails one square across the bay.</p></div>
+    <div class="rule"><div id="rock-icon"></div><p>Steer around basalt reefs. Arrow keys, WASD, or the tactile console pad all work.</p></div>
+    <div class="rule"><div id="dock-icon"></div><p>Dock at the striped lighthouse once every light is aboard. Match par to earn a star.</p></div>
+    <p class="manual-keys">Shortcuts: <kbd>Z</kbd> undo · <kbd>H</kbd> hint · <kbd>R</kbd> replay.</p>
     <button id="got-it" class="primary">Got it</button>
   </dialog>
+
   <dialog id="done" aria-labelledby="done-title">
     <div class="kicker"><span>✦</span> <span id="award"></span></div>
     <h2 id="done-title">Safe harbor</h2>
     <p id="record"></p>
     <button class="primary" id="next">Next voyage</button>
-    <div class="again"><button id="replay">Replay</button><button id="log">View log</button></div>
+    <div class="again">
+      <button id="replay">Replay</button>
+      <button id="log">View log</button>
+    </div>
   </dialog>
 </body>
 </html>

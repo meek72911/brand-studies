@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f1e7">
 <title>Luma Kiln — The glaze room</title>
-<meta name="description" content="Mix and match studio ceramics. Compare glazes under the same light, save favourites and download a studio card.">
+<meta name="description" content="Explore Luma Kiln, a tactile ceramic gallery and glaze archive. Compare glazes side by side, save favourites to your shelf and export a museum specimen card.">
 <link rel="stylesheet" href="studio.css">
 <script defer src="arc.js"></script>
 <script defer src="cup.js"></script>
@@ -14,91 +15,156 @@
 <a class="skip" href="#room">Skip to glaze room</a>
 <svg width="0" height="0" class="defs" aria-hidden="true">
   <defs>
-  <g id="vase" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M17 6 Q24 4 31 6 V15 Q31 17 35 19 Q44 24 33 41 H15 Q4 24 13 19 Q17 17 17 15Z M17 8H31 M15 38H33"/>
-    <path d="M31 9 C42 5 46 21 37 23 M21 17 Q15 23 20 38 M27 17 Q33 23 28 38 M24 17V38"/>
-  </g>
-  <g id="mug" fill="none" stroke="currentColor" stroke-width="1.6">
-    <path d="M7 14 H34 Q34 31 31 38H10 Q7 31 7 14Z M10 35H31 M34 18C47 12 48 35 33 32 M7 17H34"/>
-  </g>
-  <g id="heart" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-    <path d="M12 21 L3 12 C-2 4 7 0 12 7 C17 0 26 4 21 12Z"/>
-  </g>
-  <g id="seal" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
-   <path d="M3 33Q3 4 22 4Q41 4 41 33Z M8 33Q8 10 22 10Q36 10 36 33 M13 33Q13 16 22 16Q31 16 31 33 M17 33Q16 24 22 21Q28 24 27 33 M5 38H39"/>
-  </g>
+    <g id="vase" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M17 6 Q24 4 31 6 V15 Q31 17 35 19 Q44 24 33 41 H15 Q4 24 13 19 Q17 17 17 15Z M17 8H31 M15 38H33"/>
+      <path d="M31 9 C42 5 46 21 37 23 M21 17 Q15 23 20 38 M27 17 Q33 23 28 38 M24 17V38"/>
+    </g>
+    <g id="mug" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M7 14 H34 Q34 31 31 38H10 Q7 31 7 14Z M10 35H31 M34 18C47 12 48 35 33 32 M7 17H34"/>
+    </g>
+    <g id="heart" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M12 21 L3 12 C-2 4 7 0 12 7 C17 0 26 4 21 12Z"/>
+    </g>
+    <g id="seal" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none">
+      <path d="M3 33Q3 4 22 4Q41 4 41 33Z M8 33Q8 10 22 10Q36 10 36 33 M13 33Q13 16 22 16Q31 16 31 33 M17 33Q16 24 22 21Q28 24 27 33 M5 38H39"/>
+    </g>
   </defs>
 </svg>
+
 <header>
-  <a class="mark" href="#top"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#seal"/></svg>Luma Kiln</a>
-  <nav>
-    <a href="../index.html">← Studio index</a>
-    <a class="notes-link" href="#notes">Glaze notes</a>
+  <a class="mark" href="#top"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#seal"/></svg><span>Luma Kiln</span></a>
+  <nav aria-label="Gallery navigation">
+    <a class="notes-link" href="#notes">Glaze archive</a>
     <a class="shelf-link" href="#shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>Shelf <span id="count">0</span></a>
+    <a class="back-link" href="../index.html">← Studio index</a>
   </nav>
 </header>
+
 <main>
-<section id="room" aria-label="The glaze room">
-  <figure id="visual">
-    <img id="front" alt="Arc Vase in green Sea glass glaze">
-    <div id="split" hidden>
-      <img id="back" alt="">
-      <span id="seam" aria-hidden="true"><i>↔</i></span>
-      <span id="leftName"></span><span id="rightName"></span>
-      <input aria-label="Reveal pinned glaze from the left" type="range" min="0" max="100" value="50" id="reveal">
-    </div>
-    <figcaption><span id="figureNumber">Fig. 01</span><span id="figureName">Sea glass</span></figcaption>
-  </figure>
-  <div class="config">
-    <p class="label">The glaze room <span>•</span> Stoneware</p>
-    <h1 id="title">Arc Vase</h1>
-    <p class="brief" id="brief">A loop handle meets a ribbed body. Set a single branch in the narrow neck or leave the vase empty.</p>
-    <div class="line">
-      <span id="dimension">28 cm tall</span><span id="measure">Ø 21 cm</span><span>Gloss finish</span>
-    </div>
-    <fieldset>
-      <legend>Choose a form</legend>
-      <div id="forms">
-        <button data-form="arc" aria-pressed="true"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#vase"/></svg>Arc Vase</button>
-        <button data-form="cup" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mug"/></svg>Loop Mug</button>
+  <section id="room" aria-label="The glaze room">
+    <div class="plinth">
+      <div class="plinth-meta">
+        <span id="plate-id">PLATE 01 / 06</span>
+        <span>CONE 10 &nbsp;·&nbsp; REDUCTION</span>
       </div>
-    </fieldset>
-    <div class="glazes">
-      <div class="pair">
-        <h2 id="glazeTitle">Choose a glaze</h2>
-        <button id="compare" aria-pressed="false" aria-controls="split"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2V22 M8 5H3V19H8 M14 5H21V19H14Z"/></svg><span>Compare</span></button>
-      </div>
-      <div id="swatches" role="group" aria-labelledby="glazeTitle">
-        <button data-glaze="jade" aria-pressed="true"><i></i>Sea glass</button>
-        <button data-glaze="milk" aria-pressed="false"><i></i>Oat milk</button>
-        <button data-glaze="rust" aria-pressed="false"><i></i>Ember</button>
-      </div>
-      <p id="hint" class="small">Pick a glaze or compare two on the same piece.</p>
+      <figure id="visual">
+        <img id="front" alt="Arc Vase in green Sea glass glaze">
+        <div id="split" hidden>
+          <img id="back" alt="">
+          <span id="seam" aria-hidden="true"><i>↔</i></span>
+          <span id="leftName"></span><span id="rightName"></span>
+          <input aria-label="Reveal pinned glaze from the left" type="range" min="0" max="100" value="50" id="reveal">
+        </div>
+        <figcaption>
+          <span id="figureNumber">Fig. 01</span>
+          <span id="figureName">Sea glass</span>
+        </figcaption>
+      </figure>
     </div>
-    <div class="actions">
-      <button id="save" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg><span>Save to shelf</span></button>
-      <button id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V17M5 10L12 17L19 10M3 18V22H21V18"/></svg>Get PNG card</button>
+
+    <div class="config">
+      <p class="label">The glaze room <span>·</span> Iron-speckled stoneware</p>
+      <h1 id="title">Arc Vase</h1>
+      <p class="brief" id="brief">A loop handle meets a ribbed body. Set a single branch in the narrow neck or leave the vase empty.</p>
+      <div class="line">
+        <span id="dimension">28 cm tall</span>
+        <span id="measure">Ø 21 cm</span>
+        <span>Gloss finish</span>
+      </div>
+
+      <fieldset>
+        <legend>Form</legend>
+        <div id="forms">
+          <button type="button" data-form="arc" aria-pressed="true"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#vase"/></svg>Arc Vase</button>
+          <button type="button" data-form="cup" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mug"/></svg>Loop Mug</button>
+        </div>
+      </fieldset>
+
+      <div class="glazes">
+        <div class="pair">
+          <h2 id="glazeTitle">Glaze</h2>
+          <button type="button" id="compare" aria-pressed="false" aria-controls="split">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2V22 M8 5H3V19H8 M14 5H21V19H14Z"/></svg>
+            <span>Compare two</span>
+          </button>
+        </div>
+        <div id="swatches" role="group" aria-labelledby="glazeTitle">
+          <button type="button" data-glaze="jade" aria-pressed="true"><i></i><span>Sea glass</span></button>
+          <button type="button" data-glaze="milk" aria-pressed="false"><i></i><span>Oat milk</span></button>
+          <button type="button" data-glaze="rust" aria-pressed="false"><i></i><span>Ember</span></button>
+        </div>
+        <div class="glaze-note-card" aria-live="polite" id="glaze-note-card"></div>
+        <p id="hint" class="small">Pick a glaze or compare two on the same piece.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="save" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg><span>Save to shelf</span></button>
+        <button type="button" id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V17M5 10L12 17L19 10M3 18V22H21V18"/></svg>Export PNG card</button>
+      </div>
+      <p id="message" role="status" aria-live="polite" class="small"></p>
+      <noscript>Enable JavaScript to explore the glazes.</noscript>
     </div>
-    <p id="message" role="status" class="small"></p>
-    <noscript>Enable JavaScript to explore the glazes.</noscript>
-  </div>
-</section>
-<section id="notes">
-  <p class="label">From the glaze book</p>
-  <h2>Where colour settles</h2>
-  <div class="samples">
-    <article><button data-sample="jade"><img loading="lazy" alt="">Sea glass <span>→</span></button><p>The glaze collects in the grooves of the vase, leaving a paler green along each raised line.</p></article>
-    <article><button data-sample="milk"><img loading="lazy" alt="">Oat milk <span>→</span></button><p>A soft ivory over red clay. Look near the foot for a line of warm biscuit brown.</p></article>
-    <article><button data-sample="rust"><img loading="lazy" alt="">Ember <span>→</span></button><p>A burnt orange that darkens inside the handle. On the smooth mug the flecks sit in plain view.</p></article>
-  </div>
-</section>
-<section id="shelf" tabindex="-1">
-  <h2>Your shelf</h2>
-  <p class="small" id="storage">Saved in this browser. Select a piece to reopen it.</p>
-  <div id="saved"></div>
-  <a href="#room">Back to the glaze room ↑</a>
-</section>
+  </section>
+
+  <section class="kiln-ledger" aria-label="Studio firing notes">
+    <div><span class="k">Firing</span><b>Cone 10 · 1280 °C</b></div>
+    <div><span class="k">Atmosphere</span><b>Gas Reduction</b></div>
+    <div><span class="k">Clay body</span><b>Buff Stoneware</b></div>
+    <div><span class="k">Cooling cycle</span><b>24 hr slow cool</b></div>
+  </section>
+
+  <section id="notes" aria-labelledby="notes-heading">
+    <div class="notes-head">
+      <div>
+        <p class="label">From the glaze book</p>
+        <h2 id="notes-heading">Where colour settles</h2>
+      </div>
+      <p class="notes-intro">Every glaze is poured over the same stoneware body and fired in one kiln load, so differences in warmth and pooling belong purely to the mineral slip.</p>
+    </div>
+    <div class="samples">
+      <article>
+        <button type="button" data-sample="jade">
+          <img loading="lazy" alt="">
+          <span class="sample-meta"><span>01 · Copper celadon</span><span class="sample-arrow" aria-hidden="true">→</span></span>
+          <span class="sample-name">Sea glass</span>
+        </button>
+        <p>The glaze collects in the grooves of the vase, leaving a paler celadon green along each raised rib.</p>
+      </article>
+      <article>
+        <button type="button" data-sample="milk">
+          <img loading="lazy" alt="">
+          <span class="sample-meta"><span>02 · Wood ash satin</span><span class="sample-arrow" aria-hidden="true">→</span></span>
+          <span class="sample-name">Oat milk</span>
+        </button>
+        <p>A soft ivory over warm clay. Look near the trimmed foot for a quiet rim of toasted biscuit brown.</p>
+      </article>
+      <article>
+        <button type="button" data-sample="rust">
+          <img loading="lazy" alt="">
+          <span class="sample-meta"><span>03 · Iron tenmoku</span><span class="sample-arrow" aria-hidden="true">→</span></span>
+          <span class="sample-name">Ember</span>
+        </button>
+        <p>A kiln-ember rust that deepens inside the loop handle. On the smooth mug, iron flecks sit in plain view.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="shelf" tabindex="-1" aria-labelledby="shelf-heading">
+    <div class="shelf-head">
+      <div>
+        <p class="label">Private study</p>
+        <h2 id="shelf-heading">Your shelf</h2>
+        <p class="small" id="storage">Saved in this browser. Select a piece to reopen it.</p>
+      </div>
+      <a class="back-top" href="#room">Back to the glaze room ↑</a>
+    </div>
+    <div id="saved"></div>
+  </section>
 </main>
-<footer><a href="../index.html">← Studio index</a><span>Independent concept by Sarthak Khedkar</span></footer>
+
+<footer>
+  <a href="../index.html">← Studio index</a>
+  <span>Luma Kiln — Independent ceramic study by Sarthak Khedkar</span>
+</footer>
 </body>
 </html>

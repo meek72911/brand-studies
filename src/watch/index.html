@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore the Archeval Meridian Nº 01 dual-time dress watch and compare live city times.">
+<title>Archeval — Meridian Nº 01</title>
+<link rel="stylesheet" href="watch.css">
+<script defer src="watch.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to the watch</a>
+<header>
+  <a href="../index.html"><span aria-hidden="true">←</span> Studio index</a>
+  <a href="#top" class="brand" aria-label="Archeval home"><svg viewBox="0 0 56 24" aria-hidden="true"><path d="M3 22 L18 3 L33 22 H3 M23 22 L38 3 L53 22 H23 M28 1 V16"/></svg>ARCHEVAL</a>
+  <a href="#compare">Compare <span aria-hidden="true">↓</span></a>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="intro">
+    <p class="eyebrow">The traveller’s collection</p>
+    <h1>Meridian<sup>Nº 01</sup></h1>
+    <p class="story">Four cities on a single dial. Set the hands to your destination while the small dial keeps London time.</p>
+  </div>
+  <div class="timepiece">
+    <svg id="piece" viewBox="-350 -399 700 798" role="img" aria-label="Rose gold watch with a midnight sunburst dial, ink leather strap and 24-hour London subdial"></svg>
+  </div>
+  <div class="settings">
+    <div class="reading"><output id="clock">—</output><span id="city"></span><button id="pause" aria-label="Pause live time">Live</button></div>
+    <div class="cities" role="group" aria-label="Set the local dial">
+      <button aria-pressed="true">London</button>
+      <button aria-pressed="false">New York</button>
+      <button aria-pressed="false">Mumbai</button>
+      <button aria-pressed="false">Tokyo</button>
+    </div>
+    <span id="announcement" role="status" class="hidden"></span>
+    <a class="link" href="#compare">Compare local times <span aria-hidden="true">↓</span></a>
+    <noscript>Enable JavaScript to use the live world clock.</noscript>
+  </div>
+</section>
+<section id="compare">
+  <div class="copy">
+    <p class="eyebrow">World time</p>
+    <h2>Find an hour<br>in common.</h2>
+    <p>Move through the next 24 hours in quarter-hour steps. The dial follows your selected city. Times include local daylight saving changes.</p>
+    <div class="control"><label for="offset">Time shift</label><output for="offset" id="shift">Now</output></div>
+    <input type="range" id="offset" min="0" max="1440" step="15" value="0">
+    <div class="scale" aria-hidden="true"><span>Now</span><span>+12 h</span><span>+24 h</span></div>
+    <div class="actions"><button id="reset">Return to live</button><a href="#top" class="link">View dial ↑</a></div>
+  </div>
+  <div>
+    <h3>Set dial to</h3>
+    <div id="table" role="group" aria-label="Select a city for the main dial"></div>
+    <span class="note">The small dial stays on London time.</span>
+  </div>
+</section>
+<section id="details">
+  <div class="closeup"><svg viewBox="-183 -27 366 242" aria-hidden="true"><use href="#dial"/></svg></div>
+  <div class="copy">
+    <p class="eyebrow">Inside the Meridian</p>
+    <h2>A day in a circle.</h2>
+    <p>In the small dial, one turn takes 24 hours. A golden arc spans six in the morning to six in the evening, and a field of stars marks the hours in between.</p>
+    <dl>
+      <div><dt>Case</dt><dd>38 mm · Rose gold</dd></div>
+      <div><dt>Dial</dt><dd>Midnight sunburst</dd></div>
+      <div><dt>Movement</dt><dd>Automatic · Dual time</dd></div>
+      <div><dt>Strap</dt><dd>Ink blue · Leather</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer><span>Independent concept by Sarthak Khedkar</span><a href="../index.html">← Studio index</a></footer>
+</body>
+</html>

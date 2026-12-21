@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+proof/
+*.zip
+.DS_Store
+Sarthak-Studio-Index.html

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sarthak Khedkar — Studio Index</title><link rel="stylesheet" href="index.css"></head>
+<body class="catalog"><a class="skip" href="#work">Skip to projects</a>
+<header><a href="#top"><b>SK</b> Sarthak Khedkar</a><a href="#work">Project index ↓</a></header>
+<main id="top">
+<section class="intro"><div><small>Independent projects &nbsp; / &nbsp; 01–10</small>
+<h1>Brand studies<span>.</span></h1></div>
+<p>Ten fictional brands by Sarthak Khedkar. Explore the sites, play a puzzle or build something to keep. Everything runs on your device.</p></section>
+<section id="work" aria-label="Selected work">
+<div class="tools"><small>Work index (10)</small><div><button id="grid" aria-pressed="true">Grid</button><button id="list" aria-pressed="false">List</button></div></div>
+<div id="projects"><article data-card="garage"><a href="garage/index.html">
+ <figure><img src="previews/garage.webp" width="960" height="600" alt=""></figure>
+ <div class="meta"><small>01 &nbsp; / &nbsp; Auto service</small><h2>Pitform</h2><p>Itemise a service estimate and take the worksheet with you.</p></div>
+ <span class="go" aria-hidden="true">→</span></a></article>
+<article data-card="coffee"><a href="coffee/index.html">
+ <figure><img src="previews/coffee.webp" width="960" height="600" alt=""></figure>
+ <div class="meta"><small>02 &nbsp; / &nbsp; Coffee cart</small><h2>Skipshot</h2><p>Mix a drink and save a ticket for the whole coffee run.</p></div>
+ <span class="go" aria-hidden="true">→</span></a></article>
+<article data-card="watch"><a href="watch/index.html">
+ <figure><img src="previews/watch.webp" width="960" height="600" alt="" loading="lazy"></figure>
+ <div class="meta"><small>03 &nbsp; / &nbsp; Watchmaking</small><h2>Archeval</h2><p>Compare four cities on a live dual-time dial.</p></div>
+ <span class="go" aria-hidden="true">→</span></a></article>
+<article data-card="flowers"><a href="flowers/index.html">
+ <figure><img src="previews/flowers.webp" width="960" height="600" alt="" loading="lazy"></figure>
+ <div class="meta"><small>04 &nbsp; / &nbsp; Floristry</small><h2>Petal Post</h2><p>Build a bouquet stem by stem and write the enclosure card.</p></div>
+ <span class="go" aria-hidden="true">→</span></a></article>
+<article data-card="game"><a href="game/index.html">
+ <figure><img src="previews/game.webp" width="960" height="600" alt="" loading="lazy"></figure>
+ <div class="meta"><small>05 &nbsp; / &nbsp; Puzzle game</small><h2>Lumen Ferry</h2><p>Steer between islands and collect lights before dawn.</p></div>
+ <span class="go" aria-hidden="true">→</span></a></article>
+<article data-card="street"><a href="street/index.html">
+ <figure><img src="previews/street.webp" width="960" height="600" alt="" loading="lazy"></figure>
+ <div class="meta"><small>06 &nbsp; / &nbsp; Streetwear</small><h2>Lapform</h2><p>Flip the jersey and compare sizes against your favourite tee.</p></div>
+ <span class="go" aria-hidden="true">→</span></a></article>
+<article data-card="hotel"><a href="hotel/index.html">
+ <figure><img src="previews/hotel.webp" width="960" height="600" alt="" loading="lazy"></figure>
+ <div class="meta"><small>07 &nbsp; / &nbsp; Guesthouse</small><h2>Nila Cove</h2><p>Compare three rooms and plan a stay on the Konkan coast.</p></div>
+ <span class="go" aria-hidden="true">→</span></a></article>
+<article data-card="records"><a href="records/index.html">
+ <figure><img src="previews/records.webp" width="960" height="600" alt="" loading="lazy"></figure>
+ <div class="meta"><small>08 &nbsp; / &nbsp; Record shop</small><h2>Side B Club</h2><p>Listen to original synth loops and take home a track list.</p></div>
+ <span class="go" aria-hidden="true">→</span></a></article>
+<article data-card="bike"><a href="bike/index.html">
+ <figure><img src="previews/bike.webp" width="960" height="600" alt="" loading="lazy"></figure>
+ <div class="meta"><small>09 &nbsp; / &nbsp; Cycling</small><h2>Rillway</h2><p>Compare components, choose a finish and save a build sheet.</p></div>
+ <span class="go" aria-hidden="true">→</span></a></article>
+<article data-card="clay"><a href="clay/index.html">
+ <figure><img src="previews/clay.webp" width="960" height="600" alt="" loading="lazy"></figure>
+ <div class="meta"><small>10 &nbsp; / &nbsp; Ceramics</small><h2>Luma Kiln</h2><p>Explore ceramic forms and save a glaze study.</p></div>
+ <span class="go" aria-hidden="true">→</span></a></article></div></section>
+</main><footer><span>Independent concepts by Sarthak Khedkar</span><a href="#top">Back to top ↑</a></footer>
+<script>
+const projects=document.getElementById('projects')
+function view(list){
+ projects.classList.toggle('list',list)
+ document.getElementById('list').setAttribute('aria-pressed',list)
+ document.getElementById('grid').setAttribute('aria-pressed',!list)
+ try{sessionStorage.setItem('sk-gallery-mode',list?'list':'grid')}catch{}
+}
+document.getElementById('grid').onclick=()=>view(false)
+document.getElementById('list').onclick=()=>view(true)
+try{view(sessionStorage.getItem('sk-gallery-mode')==='list')}catch{}
+</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Side B Club — Listening room</title><link rel="stylesheet" href="deck.css"><script defer src="club.js"></script></head>
+<body><header><a href="../index.html">← Index</a><b>◉ Side B Club</b><a id="counter" href="#crate">Saved (0)</a></header>
+<main>
+<section id="deck">
+<div class="sleeve"><div class="vinyl"></div><img id="art" src="lp0.webp" alt="Echo Cut record sleeve"></div>
+<div class="notes"><small id="serial"></small>
+<div aria-live="polite"><h1 id="title"></h1><strong id="artist"></strong></div>
+<p id="liner"></p>
+<div class="controls"><button id="play">▶ Play sample</button><button id="keep">+ Save</button></div>
+<progress max="16" value="0" aria-label="Preview progress"></progress>
+<div class="controls"><button id="prev" aria-label="Previous record">←</button><span id="position"></span><button id="next" aria-label="Next record">→</button></div>
+<p role="status" id="notice"></p></div>
+</section>
+<section id="crate"><div class="bar"><h2>The crates</h2><label>Browse <select id="filter"><option>All records</option><option>Electronic</option><option>Ambient</option><option>Breaks</option><option>Saved</option></select></label></div>
+<div id="albums"></div>
+<button id="download" disabled>Download saved list (.txt) ↓</button>
+<p>Your picks stay in this tab. Download the list to keep them.</p></section>
+</main>
+<footer>Six fictional releases · Original 16-second synth sketches · Independent concept by Sarthak Khedkar <a href="../index.html">Studio index ↑</a></footer>
+</body></html>

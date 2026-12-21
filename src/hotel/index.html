@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nila Cove • A house on the Konkan coast</title>
+<link rel="stylesheet" href="coast.css">
+<script defer src="stay.js"></script>
+</head>
+<body>
+<header>
+<a href="../index.html">← Gallery</a>
+<a href="#home" class="logo" aria-label="Nila Cove home"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M18 28a22 22 0 0 1 44 0M0 28 Q10 21 20 28T40 28T60 28T80 28 M0 35Q10 28 20 35T40 35T60 35T80 35 M40 4v20M24 12l13 13M56 12 43 25"/></svg>Nila Cove</a>
+<nav><a href="#house">The house</a><a href="#rooms">Rooms ↓</a></nav>
+</header>
+<main id="home">
+<section class="hero">
+<img src="coast.webp" alt="Lateen sails cross a sunlit bay framed by palms and tiled roofs.">
+<div><small>Konkan coast &nbsp; / &nbsp; India</small>
+<h1>On cove<br><em>time.</em></h1>
+<a class="visit" href="#rooms">Find your room <span>↓</span></a></div>
+</section>
+<section id="house">
+<small>Life at Nila &nbsp; / &nbsp; 01</small>
+<h2>A three-room house by the Arabian Sea.</h2>
+<p>Wake up to the clatter of breakfast on the verandah. Follow the laterite steps down to the water. When the fishing boats come home, there’s kokum sherbet in the courtyard.</p>
+</section>
+<section id="rooms">
+<small>Staying here &nbsp; / &nbsp; 02</small>
+<h2>Choose your view</h2>
+<div class="stay">
+<div>
+<fieldset><legend>Room</legend>
+<label><input type="radio" name="room" value="0" checked>Garden</label>
+<label><input type="radio" name="room" id="bay" value="1">Bay</label>
+<label><input type="radio" name="room" value="2">Loft</label>
+</fieldset>
+<div aria-live="polite">
+<h3 id="title"></h3>
+<p id="story"></p>
+<b id="facts"></b>
+</div>
+</div>
+<figure>
+<svg id="plan" viewBox="0 0 400 260" aria-hidden="true"></svg>
+<figcaption>Floor plan &nbsp; · &nbsp; Illustrative only</figcaption>
+</figure>
+</div>
+<div class="estimate">
+<label>Length of stay <select id="nights" aria-label="Length of stay"></select></label>
+<output aria-live="polite" id="price"></output>
+</div>
+<section class="itinerary">
+<h3>Plan a few days away</h3>
+<label>Arrival <input id="arrival" type="date"></label>
+<p id="departure" aria-live="polite"></p>
+<table><caption>Compare the same stay for two</caption><thead><tr><th>Room</th><th>Per night</th><th>Stay total</th></tr></thead><tbody id="compare"></tbody></table>
+<button id="itinerary">Save itinerary (.txt) ↓</button>
+</section>
+<p class="note">Sample rates for two, including breakfast. This local planner makes no reservation.</p>
+</section>
+</main>
+<footer>Independent concept by Sarthak Khedkar <a href="../index.html">Gallery →</a></footer>
+</body></html>

@@ -1,0 +1,46 @@
+@font-face{font-family:Club;src:url(SpaceGrotesk_700Bold.ttf)}
+@font-face{font-family:DM;src:url(../fonts/DMSans_400Regular.woff)}
+*{box-sizing:border-box}
+body{margin:0;background:#c7baff;color:#171419;font:18px/1.4 DM,sans-serif}
+header,footer,.controls,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:20px 5%;border-bottom:2px solid;font-size:15px}
+a{color:inherit}
+b{font:clamp(20px,2.6vw,52px)/1 Club;letter-spacing:-.06em}
+#deck{display:grid;grid-template-columns:55fr 40fr;align-items:center;gap:6vw;padding:6vw;border-bottom:2px solid}
+.sleeve{position:relative;margin-left:2%;isolation:isolate;transform:rotate(-5deg)}
+.sleeve img{width:75%;display:block;box-shadow:1px 2px 2px #130b1d66,10px 15px 29px #27113155}
+.vinyl{position:absolute;inset:2% 0 auto auto;width:72%;aspect-ratio:1;border:7px solid #111;border-radius:100%;background:radial-gradient(#ddd 0 1%,#f65 1% 27%,#171717 27% 29%,transparent 29%),repeating-radial-gradient(#0003 0 1px,#fff1 1px 2px,transparent 2px 4px),conic-gradient(#0a0a0a,#444,#050505,#181818,#111,#555,#000,#0a0a0a);z-index:-1;box-shadow:4px 14px 28px #261d3755}
+small,#position{font:14px monospace;letter-spacing:.03em}
+h1,h2{font:clamp(65px,7vw,144px)/.95 Club;letter-spacing:-.085em;margin:20px 0}
+strong{font:25px Club}
+p{max-width:42ch}
+button,select{border:1.5px solid;background:none;font:16px Club;color:inherit;padding:13px 20px;border-radius:40px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+button:hover:enabled,#play,#keep[aria-pressed=true]{background:#171419;color:white;border-color:#171419}
+#play{flex:1}
+#play:hover{color:#d8ff46}
+progress{display:block;appearance:none;width:100%;height:6px;margin:20px 0}
+progress::-webkit-progress-bar{background:#19142035}
+progress::-webkit-progress-value{background:#171419}
+#notice:empty{display:none}
+#crate{background:#f3efe3;padding:5%}
+#albums{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 3vw;margin:32px 0}
+#albums button{border:none;border-radius:0;text-align:left;padding:0;font-size:22px}
+#albums button:hover{background:none;color:inherit;text-decoration:underline}
+#albums img{display:block;width:100%;margin-bottom:14px;aspect-ratio:1}
+#albums span{display:block;font:16px DM}
+footer{border-top:2px solid}footer a{white-space:nowrap}
+:focus-visible{outline:4px dashed #4a21d7;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){@keyframes spin{to{transform:rotate(360deg)}}.on .vinyl{animation:spin 3s linear infinite}@keyframes pull{from{transform:translateX(-16px) rotate(-10deg)}}.swap{animation:pull .45s ease-out}}
+@media(max-width:780px){
+header{font-size:13px}
+#deck{grid-template-columns:100%;gap:36px;padding:38px 6%}
+.sleeve{width:min(90%,380px);margin:auto}
+h1,h2{font-size:clamp(46px,14vw,76px);margin:12px 0}
+p{font-size:16px;margin:12px 0 18px}
+button,select{font-size:15px;padding:12px 14px}
+#albums{grid-template-columns:1fr 1fr}
+#albums button{font-size:18px}
+.bar,footer{align-items:start;flex-direction:column}
+strong{font-size:21px}
+}

@@ -1,19 +1,193 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lapform / Club collection</title><link rel="stylesheet" href="kit.css"><script src="kit.js" defer></script></head>
-<body><header><a href="../index.html">← Index</a><b>LAPFORM<sup>27</sup></b><a href="#fit">Fit guide ↓</a></header>
-<main><section class="studio"><div class="mark">LF—27</div><img id="kit" src="kit00.webp" alt="Cobalt racing jersey, front">
-<button id="turn">Flip to back ↻</button><span id="frame">01 / 02</span></section>
-<section class="options"><small>CLUB COLLECTION &nbsp; / &nbsp; 01</small><h1>Paddock<br>mesh jersey</h1>
-<p>₹2,790 &nbsp; · &nbsp; Unisex &nbsp; · &nbsp; Relaxed cut</p>
-<fieldset><legend>Colourway</legend><label><input type="radio" name="colour" checked><span>Cobalt</span></label><label><input type="radio" name="colour"><span>Chalk</span></label></fieldset>
-<fieldset><legend>Select size</legend><div id="sizes"></div></fieldset>
-<p id="measure" aria-live="polite"></p>
-<a href="#fit">Compare with your own shirt ↓</a>
-<button id="save">Save fit card <span>↓</span></button>
-<small>Local text download · Concept only · No purchase</small>
-<details><summary>Construction & care</summary><p>Breathable polyester mesh, ribbed collar and contrast piping. Turn inside out and cold wash with similar colours. Line dry in shade.</p></details>
-</section></main>
-<section id="fit"><div><small>GARMENT MEASUREMENTS / CM</small><h2>Find your fit</h2><p>Lay a favourite loose tee flat and measure from armpit to armpit in centimetres. Match that width to the closest jersey.</p>
-<form><label for="width">Flat chest width (cm)</label><div><input id="width" required type="number" min="35" max="90" step=".5" placeholder="e.g. 63"><button>Compare</button></div></form><p id="match" role="status"></p><button id="apply" hidden>Use this size ↑</button></div>
-<table><caption>Finished jersey dimensions (cm)</caption><thead><tr><th>Size</th><th>Flat chest</th><th>Length</th></tr></thead><tbody></tbody></table></section>
-<footer>Independent concept by Sarthak Khedkar <a href="../index.html">All projects ↑</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>LAPFORM / LF—27 Paddock Mesh Jersey</title>
+  <link rel="stylesheet" href="kit.css">
+  <script src="kit.js" defer></script>
+</head>
+<body data-colour="cobalt">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>DROP 01 / PADDOCK MESH JERSEY</span>
+      <span>◆</span>
+      <span>LF—27 ARCHIVE SPEC</span>
+      <span>◆</span>
+      <span>COBALT &amp; CHALK</span>
+      <span>◆</span>
+      <span>220 GSM BREATHABLE MESH</span>
+      <span>◆</span>
+      <span>UNISEX RELAXED CUT</span>
+      <span>◆</span>
+      <span>DROP 01 / PADDOCK MESH JERSEY</span>
+      <span>◆</span>
+      <span>LF—27 ARCHIVE SPEC</span>
+      <span>◆</span>
+      <span>COBALT &amp; CHALK</span>
+      <span>◆</span>
+      <span>220 GSM BREATHABLE MESH</span>
+      <span>◆</span>
+      <span>UNISEX RELAXED CUT</span>
+      <span>◆</span>
+    </div>
+  </div>
+
+  <header>
+    <a class="nav-link" href="../index.html">← Index</a>
+    <b class="brand">LAPFORM<sup>27</sup></b>
+    <a class="nav-link" href="#fit">Fit lab ↓</a>
+  </header>
+
+  <main>
+    <section class="studio" aria-label="Jersey lookbook viewer">
+      <div class="studio-top">
+        <span class="stamp" id="colour-stamp">COBALT / 00</span>
+        <span class="stamp" id="side-stamp">FRONT VIEW</span>
+      </div>
+      <div class="mark" aria-hidden="true">LF—27</div>
+      <div class="stage" id="stage">
+        <img id="kit" src="kit00.webp" alt="Cobalt racing jersey, front">
+      </div>
+      <div class="studio-bottom">
+        <button id="turn" type="button">Flip to back ↻</button>
+        <span id="frame" aria-live="polite">01 / 02</span>
+      </div>
+      <div class="contact-sheet" role="group" aria-label="All kit views">
+        <button type="button" class="thumb active" data-c="0" data-s="0" aria-label="Cobalt front">
+          <img src="kit00.webp" alt="" loading="lazy">
+          <span>C·F</span>
+        </button>
+        <button type="button" class="thumb" data-c="0" data-s="1" aria-label="Cobalt back">
+          <img src="kit01.webp" alt="" loading="lazy">
+          <span>C·B</span>
+        </button>
+        <button type="button" class="thumb" data-c="1" data-s="0" aria-label="Chalk front">
+          <img src="kit10.webp" alt="" loading="lazy">
+          <span>K·F</span>
+        </button>
+        <button type="button" class="thumb" data-c="1" data-s="1" aria-label="Chalk back">
+          <img src="kit11.webp" alt="" loading="lazy">
+          <span>K·B</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="options">
+      <div class="eyebrow">CLUB COLLECTION &nbsp;/&nbsp; DROP 01 &nbsp;/&nbsp; LF—27</div>
+      <h1>Paddock<br>mesh jersey</h1>
+      <div class="price-row">
+        <span class="price">₹2,790</span>
+        <span class="meta">UNISEX · RELAXED CUT · 220 GSM</span>
+      </div>
+
+      <fieldset>
+        <legend>Colourway <span class="kbd-hint">(C)</span></legend>
+        <div class="swatches">
+          <label class="swatch-label">
+            <input type="radio" name="colour" value="0" checked>
+            <span class="swatch-chip cobalt-chip">Cobalt</span>
+          </label>
+          <label class="swatch-label">
+            <input type="radio" name="colour" value="1">
+            <span class="swatch-chip chalk-chip">Chalk</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Select size</legend>
+        <div id="sizes" class="size-grid"></div>
+      </fieldset>
+
+      <div class="live-spec">
+        <p id="measure" aria-live="polite"></p>
+        <a class="inline-cta" href="#fit">Compare with your own shirt ↓</a>
+      </div>
+
+      <div class="cta-stack">
+        <button id="save" type="button" class="primary-cta">
+          <span>Export fit card (PNG)</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+        <button id="save-txt" type="button" class="secondary-cta">
+          <span>Download .txt spec</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <small class="disclaimer">Local browser export · Concept study only · No purchase</small>
+
+      <details open>
+        <summary>Construction &amp; care</summary>
+        <p>Breathable 220 GSM polyester athletic mesh with ribbed crew collar, contrast racing piping, and dropped raglan shoulders. Sublimated archive graphics resist fading. Turn inside out and cold wash with similar colours. Line dry in shade.</p>
+      </details>
+
+      <details>
+        <summary>Shortcuts &amp; archive notes</summary>
+        <p>Press <kbd>F</kbd> to flip front/back or <kbd>C</kbd> to switch Cobalt/Chalk. Finished garment dimensions are measured flat across the chest 2.5 cm below the armhole seam.</p>
+      </details>
+    </section>
+  </main>
+
+  <section id="fit" aria-labelledby="fit-title">
+    <div class="fit-left">
+      <div class="eyebrow dark">GARMENT MEASUREMENTS / CM</div>
+      <h2 id="fit-title">Find your fit</h2>
+      <p class="fit-intro">Lay a favourite loose tee flat and measure from armpit to armpit in centimetres. Slide or type below to preview how it compares to each LF—27 jersey size.</p>
+
+      <form id="fit-form">
+        <div class="slider-header">
+          <label for="width-range">Flat chest width (cm)</label>
+          <div class="num-wrap">
+            <input id="width" name="width" required type="number" min="44" max="76" step="0.5" value="60" aria-label="Flat chest width in centimetres">
+            <span>cm</span>
+          </div>
+        </div>
+
+        <input id="width-range" type="range" min="44" max="76" step="0.5" value="60" aria-label="Adjust flat chest width slider">
+
+        <div class="meter-box" aria-hidden="true">
+          <div class="meter-track">
+            <div class="meter-zone" id="meter-garment"></div>
+            <div class="meter-pin" id="meter-user"></div>
+          </div>
+          <div class="meter-ticks">
+            <span>44</span><span>52 XS</span><span>56 S</span><span>60 M</span><span>64 L</span><span>68 XL</span><span>76</span>
+          </div>
+        </div>
+
+        <div class="feedback-bar">
+          <span class="fit-badge" id="fit-badge">EXACT MATCH</span>
+          <p id="match" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="fit-actions">
+          <button type="submit" class="compare-btn">Recalculate</button>
+          <button type="button" id="apply" class="apply-btn">Use this size ↑</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="fit-right">
+      <table>
+        <caption>Finished jersey dimensions (cm)</caption>
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Flat chest</th>
+            <th>Length</th>
+            <th>Delta vs you</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span>LAPFORM / LF—27 · Independent concept by Sarthak Khedkar</span>
+    <a href="../index.html">All projects ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,75 +1,984 @@
-@font-face{font-family:Bodoni;src:url(../fonts/BodoniModa_400Regular.woff)}
-@font-face{font-family:DM;src:url(../fonts/DMSans_400Regular.woff)}
-*{box-sizing:border-box}
-body{margin:0;background:#faf4e5;color:#123f3c;font:16px/1.5 DM,sans-serif}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}
-header,footer,.estimate{display:flex;justify-content:space-between;align-items:center;padding:0 5vw}
-header{height:92px;position:relative}
-.logo{position:absolute;left:50%;transform:translateX(-50%);font:26px/1.1 Bodoni,serif;white-space:nowrap}
-.logo svg{display:block;width:54px;margin:auto auto 4px;fill:none;stroke:currentColor;stroke-width:2.5}
-nav{display:flex;gap:3vw}
-.hero{position:relative;height:clamp(570px,calc(100svh - 116px),70vw);overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:6vw;color:#fff7df;background:#103c38}
-.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 54%;z-index:-2}
-.hero:after{content:'';background:linear-gradient(65deg,#062822ed,transparent 68%);z-index:-1}
-small,figcaption,legend{font-size:12px;text-transform:uppercase;letter-spacing:.17em}
-h1,h2,h3{font:400 clamp(54px,6vw,100px)/1.09 Bodoni,Georgia,serif;letter-spacing:-.055em;margin:24px 0}
-h1{font-size:clamp(92px,10vw,174px);line-height:.96;margin:20px 0 42px}
-.visit{display:inline-flex;align-items:center;gap:42px;border:1px solid;border-radius:60px;padding:12px 24px;font-size:17px}
-.visit:hover{background:#fff7df;color:#123f3c;text-decoration:none}
-.visit span{font-size:21px}
-#house,#rooms{padding:8vw}
-#house{text-align:center}
-#house h2{max-width:15ch;margin:30px auto}
-p{font-size:clamp(17px,1.4vw,22px);max-width:47ch;margin:1em auto}
-#rooms{background:#153e38;color:#faf4e5}
-.stay{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin:52px 0}
-fieldset{padding:0;margin:0;border:0;display:flex;gap:8px}
-legend{margin-bottom:10px}
-fieldset label,select{cursor:pointer;padding:11px 20px;border:1px solid #faf4e57d;border-radius:40px}
-input{position:absolute;opacity:0;width:1px}
-label:has(:checked),select{background:#faf4e5;color:#153e38}
-label:has(:focus-visible){outline:3px solid #efad65;outline-offset:3px}
-h3{font-size:clamp(36px,4vw,64px);margin:34px 0 10px}
-.stay p{margin:18px 0}
-figure{margin:0;display:grid;align-content:center;background:#204b45;padding:24px;text-align:center}
-#plan{width:100%;max-height:310px;stroke:#f2dfb7;stroke-width:2;fill:none}
-.estimate{padding:24px 0;border-block:1px solid #faf4e555}
-select{font:inherit;margin-left:10px}
-output{font-size:24px}
-.note{font-size:14px;max-width:none;margin-bottom:0}
-footer{padding-block:32px;font-size:14px;gap:20px}
-footer a{white-space:nowrap}
-@media(prefers-reduced-motion:no-preference){
-html{scroll-behavior:smooth}
-@keyframes tide{from{transform:scale(1.08)}to{transform:scale(1)}}
-.hero img{animation:tide 4s ease-out}
-@keyframes draw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
-#plan g{stroke-dasharray:1600;animation:draw .9s ease-out}
+@font-face {
+  font-family: Bodoni;
+  src: url(../fonts/BodoniModa_400Regular.woff) format("woff");
+  font-display: swap;
 }
-@media(max-width:760px){
-nav a:first-child{display:none}
-header{height:80px;font-size:14px}
-.logo{font-size:21px}
-.hero{padding:0 7vw 48px;height:clamp(560px,79svh,760px)}
-.hero:after{background:linear-gradient(0deg,#052c27fa,transparent 70%)}
-.hero img{object-position:69% 50%}
-h1{font-size:clamp(66px,18vw,94px);margin:14px 0 28px}
-h2{font-size:45px}
-#rooms,#house{padding:70px 6vw}
-.stay{grid-template-columns:1fr;gap:32px;margin:32px 0}
-fieldset label{padding:10px 15px}
-.estimate{align-items:start;flex-direction:column;gap:22px}
-figure{padding:16px}
-figcaption{font-size:10px}
+@font-face {
+  font-family: DM;
+  src: url(../fonts/DMSans_400Regular.woff) format("woff");
+  font-display: swap;
 }
-.itinerary{margin:64px 0 24px;max-width:720px}
-#arrival,.itinerary button{background:#faf4e5;color:#153e38;border-radius:30px;border:0;padding:13px 20px;font:inherit;cursor:pointer}
-#arrival{position:static;opacity:1;width:auto;height:auto;margin-left:8px}
-#departure{margin:20px 0}
-table{width:100%;border-collapse:collapse;margin:28px 0;text-align:right}
-caption,td:first-child,th:first-child{text-align:left}
-caption{margin-bottom:12px;font-size:20px}
-th,td{border-bottom:1px solid #faf4e566;padding:14px 4px}
-.chosen{background:#28594e}
-:focus-visible{outline:3px solid #e89844;outline-offset:4px}
-@media(max-width:470px){td,th{font-size:14px}#arrival{max-width:185px}}
+
+:root {
+  --linen: #f8f2e4;
+  --sand: #ede3cd;
+  --salt: #faf7f0;
+  --teal: #0f3a36;
+  --teal-mid: #164640;
+  --teal-soft: #215750;
+  --mist: #c7dad4;
+  --terracotta: #c95232;
+  --brass: #e09e52;
+  --rule-dark: rgba(15, 58, 54, 0.16);
+  --rule-light: rgba(248, 242, 228, 0.2);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--linen);
+  color: var(--teal);
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--linen);
+  color: var(--teal);
+  font: 400 1rem/1.58 DM, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+/* Header */
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 5vw;
+  height: 94px;
+  border-bottom: 1px solid var(--rule-dark);
+  background: var(--linen);
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+}
+
+.back-link {
+  justify-self: start;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.back-link:hover {
+  opacity: 1;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font: 400 1.45rem/1 Bodoni, Georgia, serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  text-decoration: none;
+  opacity: 0.86;
+}
+
+.logo svg {
+  width: 50px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.site-header nav {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 34px);
+  white-space: nowrap;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: clamp(540px, calc(100svh - 94px), 780px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0c312d;
+  color: var(--salt);
+  padding: clamp(32px, 5vw, 76px) 5vw;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 48%;
+  display: block;
+}
+
+/* Keep sun disc, sails and tiled houses crisp on the right */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(75deg, rgba(6, 33, 29, 0.9) 0%, rgba(6, 33, 29, 0.62) 34%, rgba(6, 33, 29, 0.08) 64%, transparent 100%),
+    linear-gradient(0deg, rgba(6, 33, 29, 0.72) 0%, transparent 45%);
+}
+
+.hero-inner {
+  max-width: 640px;
+  position: relative;
+}
+
+.eyebrow,
+.section-index,
+figcaption,
+legend,
+.plan-label,
+.plan-scale,
+.ledger dt,
+.estimate-label,
+.room-meta,
+.time {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  margin: 0;
+}
+
+.eyebrow {
+  color: rgba(250, 247, 240, 0.84);
+}
+
+h1, h2, h3 {
+  font-family: Bodoni, Georgia, serif;
+  font-weight: 400;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(4.6rem, 10.5vw, 9.5rem);
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+  margin: 18px 0 22px;
+}
+
+h1 em {
+  font-style: italic;
+  color: #f6e7c6;
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.55;
+  color: rgba(250, 247, 240, 0.9);
+  max-width: 40ch;
+  margin: 0 0 32px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+}
+
+.visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  border: 1px solid rgba(250, 247, 240, 0.75);
+  border-radius: 999px;
+  padding: 13px 26px;
+  font-size: 0.98rem;
+  background: rgba(15, 58, 54, 0.25);
+  backdrop-filter: blur(4px);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.visit:hover {
+  background: var(--salt);
+  color: var(--teal);
+  border-color: var(--salt);
+  text-decoration: none;
+}
+
+.hero-ghost {
+  font-size: 0.92rem;
+  color: rgba(250, 247, 240, 0.85);
+  border-bottom: 1px solid rgba(250, 247, 240, 0.4);
+  padding-bottom: 4px;
+}
+
+.hero-ghost:hover {
+  text-decoration: none;
+  color: var(--salt);
+  border-color: var(--salt);
+}
+
+/* Chapter 01: Monograph */
+.monograph {
+  padding: clamp(68px, 9vw, 136px) 5vw;
+  background: var(--linen);
+}
+
+.monograph-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.section-index {
+  color: var(--terracotta);
+  margin-bottom: 20px;
+}
+
+.section-index.light {
+  color: #ebba7d;
+}
+
+h2 {
+  font-size: clamp(2.6rem, 5.2vw, 4.7rem);
+  line-height: 1.03;
+  letter-spacing: -0.038em;
+}
+
+.monograph-head h2 {
+  max-width: 13ch;
+}
+
+.lead-prose {
+  font-size: clamp(1.12rem, 1.55vw, 1.38rem);
+  line-height: 1.52;
+  color: var(--teal);
+  margin: 0 0 20px;
+  max-width: 44ch;
+}
+
+.sub-prose {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(15, 58, 54, 0.78);
+  margin: 0 0 38px;
+  max-width: 46ch;
+}
+
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule-dark);
+  margin: 0;
+}
+
+.ledger dt {
+  color: rgba(15, 58, 54, 0.6);
+  margin-bottom: 6px;
+}
+
+.ledger dd {
+  margin: 0;
+  font: 400 1.25rem/1.2 Bodoni, Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Daily Rhythm Strip */
+.rhythm {
+  list-style: none;
+  margin: clamp(56px, 7vw, 96px) auto 0;
+  padding: 0;
+  max-width: 1320px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule-dark);
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.rhythm li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 28px 28px 0;
+  border-right: 1px solid var(--rule-dark);
+}
+
+.rhythm li + li {
+  padding-left: 28px;
+}
+
+.rhythm li:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.time {
+  color: var(--terracotta);
+  font-variant-numeric: tabular-nums;
+}
+
+.rhythm strong {
+  font: 400 1.55rem/1.15 Bodoni, Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.rhythm span:last-child {
+  font-size: 0.94rem;
+  color: rgba(15, 58, 54, 0.78);
+  max-width: 34ch;
+}
+
+/* Chapter 02: Sanctuary / Rooms */
+.sanctuary {
+  background: var(--teal);
+  color: var(--linen);
+  padding: clamp(68px, 9vw, 128px) 5vw clamp(64px, 7vw, 108px);
+}
+
+.sanctuary-head,
+.stay,
+.planner {
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.sanctuary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.sanctuary-intro {
+  margin: 0;
+  color: var(--mist);
+  max-width: 38ch;
+  font-size: 0.98rem;
+}
+
+.stay {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+  margin-bottom: clamp(48px, 6vw, 76px);
+}
+
+.room-picker {
+  padding: 0;
+  margin: 0 0 36px;
+  border: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.room-picker legend {
+  width: 100%;
+  margin-bottom: 12px;
+  color: var(--mist);
+}
+
+.room-picker label {
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.room-picker input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.room-picker span {
+  display: inline-block;
+  padding: 10px 24px;
+  border: 1px solid rgba(248, 242, 228, 0.34);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.room-picker label:hover span {
+  border-color: var(--linen);
+}
+
+.room-picker label:has(:checked) span {
+  background: var(--linen);
+  color: var(--teal);
+  border-color: var(--linen);
+}
+
+.room-picker label:has(:focus-visible) span {
+  outline: 3px solid var(--brass);
+  outline-offset: 3px;
+}
+
+.room-meta {
+  color: #ebba7d;
+  margin-bottom: 12px;
+}
+
+.room-dossier h3 {
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.032em;
+  margin-bottom: 16px;
+}
+
+.room-story {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.62;
+  color: rgba(248, 242, 228, 0.9);
+  margin: 0 0 18px;
+  max-width: 44ch;
+}
+
+.room-facts {
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--salt);
+  margin: 0 0 22px;
+  letter-spacing: 0.02em;
+}
+
+.room-notes {
+  list-style: none;
+  margin: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--rule-light);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 0.88rem;
+  color: var(--mist);
+}
+
+.room-notes li::before {
+  content: "· ";
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+/* Architectural Floor-Plan Blueprint */
+.plan-card {
+  margin: 0;
+  background: var(--teal-mid);
+  border: 1px solid rgba(248, 242, 228, 0.16);
+  padding: clamp(18px, 2.6vw, 30px);
+}
+
+.plan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  color: var(--mist);
+}
+
+.plan-scale {
+  font-variant-numeric: tabular-nums;
+  color: #ebba7d;
+}
+
+#plan {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#plan .wall-main {
+  fill: rgba(242, 223, 183, 0.03);
+  stroke: #f2dfb7;
+  stroke-width: 2.2;
+}
+
+#plan .wall-terrace {
+  fill: rgba(201, 82, 50, 0.08);
+  stroke: #f2dfb7;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+
+#plan .wall-bath {
+  fill: rgba(199, 218, 212, 0.06);
+  stroke: #f2dfb7;
+  stroke-width: 1.4;
+}
+
+#plan .wall-detail {
+  fill: none;
+  stroke: #f2dfb7;
+  stroke-opacity: 0.72;
+  stroke-width: 1.2;
+}
+
+#plan .wall-guide {
+  stroke: #f2dfb7;
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+#plan .window-line {
+  stroke: #ebba7d;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+#plan .furn-body {
+  fill: rgba(242, 223, 183, 0.09);
+  stroke: #f2dfb7;
+  stroke-width: 1.3;
+}
+
+#plan .furn-pillow {
+  fill: rgba(242, 223, 183, 0.22);
+  stroke: none;
+}
+
+#plan .door-arc {
+  fill: none;
+  stroke: #ebba7d;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+#plan .compass circle {
+  fill: none;
+  stroke: #f2dfb7;
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+}
+
+#plan .compass path {
+  fill: #ebba7d;
+}
+
+#plan .compass text,
+#plan .dim-group text,
+#plan .plan-subtext {
+  fill: #c7dad4;
+  font-family: DM, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+#plan .dim-group line {
+  stroke: #c7dad4;
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+
+figcaption {
+  text-align: center;
+  margin-top: 14px;
+  color: rgba(199, 218, 212, 0.78);
+}
+
+/* Smooth architectural morph transitions */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @keyframes tide {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+
+  .hero-media img {
+    animation: tide 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  #plan rect,
+  #plan line,
+  #plan circle,
+  #plan path,
+  #plan text,
+  #plan g.furn-group {
+    transition:
+      x 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      y 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      cx 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      cy 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      x1 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      x2 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      y1 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      y2 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.38s ease,
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Planner & Comparison */
+.planner {
+  padding-top: 36px;
+  border-top: 1px solid var(--rule-light);
+}
+
+.planner-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto)) 1fr;
+  gap: 20px 28px;
+  align-items: end;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--mist);
+}
+
+#arrival,
+#nights,
+#guests {
+  appearance: none;
+  background: var(--teal-mid);
+  color: var(--salt);
+  border: 1px solid rgba(248, 242, 228, 0.35);
+  border-radius: 999px;
+  padding: 11px 20px;
+  font: 400 0.96rem/1.2 DM, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  min-width: 152px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#nights,
+#guests {
+  padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, #f8f2e4 50%), linear-gradient(135deg, #f8f2e4 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+#arrival::-webkit-calendar-picker-indicator {
+  filter: invert(0.92) sepia(0.2);
+  cursor: pointer;
+}
+
+#arrival:hover,
+#nights:hover,
+#guests:hover {
+  border-color: var(--linen);
+}
+
+#arrival[aria-invalid="true"] {
+  border-color: #f08e6e;
+  background: rgba(201, 82, 50, 0.22);
+}
+
+.estimate-total {
+  justify-self: end;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.estimate-label {
+  color: var(--mist);
+}
+
+output {
+  font: 400 clamp(1.9rem, 3vw, 2.5rem)/1.1 Bodoni, Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--salt);
+}
+
+.departure-line {
+  margin: 18px 0 4px;
+  font-size: 1rem;
+  color: var(--salt);
+  font-variant-numeric: tabular-nums;
+}
+
+.validation-note {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: #f2be82;
+  min-height: 1.3em;
+}
+
+.itinerary {
+  margin-top: 26px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  text-align: left;
+  font: 400 clamp(1.45rem, 2.2vw, 1.9rem)/1.2 Bodoni, Georgia, serif;
+  margin-bottom: 14px;
+  color: var(--salt);
+}
+
+th, td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+th:first-child,
+td:first-child,
+th:nth-child(2),
+td:nth-child(2) {
+  text-align: left;
+}
+
+th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--mist);
+  font-weight: 400;
+}
+
+tbody tr {
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+tbody tr:hover {
+  background: rgba(248, 242, 228, 0.06);
+}
+
+tbody tr.chosen {
+  background: var(--teal-soft);
+}
+
+tbody tr.chosen td:first-child {
+  color: #f5d39b;
+}
+
+.room-mark {
+  display: inline-block;
+  width: 1.25em;
+  color: var(--terracotta);
+}
+
+.itinerary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+#itinerary {
+  background: var(--linen);
+  color: var(--teal);
+  border: 1px solid var(--linen);
+  border-radius: 999px;
+  padding: 13px 26px;
+  font: 400 0.96rem/1 DM, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#itinerary:hover {
+  background: #ebba7d;
+  border-color: #ebba7d;
+}
+
+.save-status {
+  font-size: 0.88rem;
+  color: var(--mist);
+}
+
+.note {
+  margin: 24px 0 0;
+  font-size: 0.84rem;
+  color: rgba(199, 218, 212, 0.8);
+  max-width: 68ch;
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 5vw;
+  font-size: 0.88rem;
+  background: var(--linen);
+  color: rgba(15, 58, 54, 0.82);
+  border-top: 1px solid var(--rule-dark);
+}
+
+.site-footer a {
+  white-space: nowrap;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .monograph-grid,
+  .stay {
+    grid-template-columns: 1fr;
+  }
+
+  .sanctuary-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .planner-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .estimate-total {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    height: 78px;
+    padding: 0 5vw;
+    font-size: 0.84rem;
+  }
+
+  .site-header nav a:first-child {
+    display: none;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .logo svg {
+    width: 42px;
+    height: 20px;
+  }
+
+  .hero {
+    min-height: clamp(500px, 78svh, 680px);
+    padding: 28px 6vw 40px;
+  }
+
+  .hero::after {
+    background: linear-gradient(0deg, rgba(6, 33, 29, 0.94) 0%, rgba(6, 33, 29, 0.62) 48%, rgba(6, 33, 29, 0.08) 100%);
+  }
+
+  .hero-media img {
+    object-position: 68% 45%;
+  }
+
+  h1 {
+    font-size: clamp(3.8rem, 16vw, 5.4rem);
+  }
+
+  .hero-lead {
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+
+  .rhythm {
+    grid-template-columns: 1fr;
+  }
+
+  .rhythm li,
+  .rhythm li + li {
+    padding: 22px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+
+  .rhythm li:last-child {
+    border-bottom: 0;
+  }
+
+  .ledger {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ledger dd {
+    font-size: 1.05rem;
+  }
+
+  .planner-bar {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  #arrival,
+  #nights,
+  #guests {
+    width: 100%;
+  }
+
+  th:nth-child(2),
+  td:nth-child(2) {
+    display: none;
+  }
+
+  th, td {
+    padding: 13px 6px;
+    font-size: 0.9rem;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

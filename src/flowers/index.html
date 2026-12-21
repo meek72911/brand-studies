@@ -1,77 +1,183 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Petal Post — Illustrated flowers by post</title>
-<meta name="description" content="Pick your stems, tie an illustrated bouquet and write a little note. Save a handmade digital flower card for someone you love.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petal Post — Botanical Press &amp; Herbarium Studio</title>
+<meta name="description" content="Pick your stems, tie an illustrated herbarium bouquet and write a custom note. Export a handmade digital flower card or transparent bouquet PNG.">
 <link rel="stylesheet" href="post.css">
 <script defer src="garden.js"></script>
 <script defer src="press.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#studio">Skip to card maker</a>
-<header>
-<a href="../index.html">← Studio index</a>
-<a class="wordmark" href="#top" aria-label="Petal Post home">Petal <i>Post</i></a>
-<a href="#guide">Flower guide <span>↓</span></a>
+
+<header class="site-header">
+  <a class="nav-link" href="../index.html"><span aria-hidden="true">←</span> Studio index</a>
+  <a class="wordmark" href="#top" aria-label="Petal Post home">Petal <i>Post</i></a>
+  <a class="nav-link nav-right" href="#guide">Herbarium <span aria-hidden="true">↓</span></a>
 </header>
+
 <main>
-<section class="garden">
-<canvas id="border" aria-hidden="true"></canvas>
-<div class="cover">
-<svg class="seal" aria-hidden="true" viewBox="0 0 100 70" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-<path d="M18 19L50 2 82 19V59H18ZM18 19L50 45 82 19M18 59L43 39M82 59L57 39"/>
-<path fill="var(--cream)" d="M26 26V10H74V26L50 45Z"/>
-<path d="M49 35Q50 29 48 24M50 32Q55 25 60 28Q54 33 50 32M49 30Q42 25 39 27Q43 31 49 30"/>
-<path d="M50 18C45 11 43 21 48 21C41 25 51 28 50 23C55 29 58 21 52 21C59 18 52 14 50 18Z" fill="currentColor"/>
-</svg>
-<p class="eyebrow">The illustrated florist</p>
-<h1>A note<br><i>in bloom.</i></h1>
-<p>Gather a handful of wildflowers,<br> tuck in a note and make it theirs.</p>
-<a class="primary" href="#studio">Create a flower card <span>↓</span></a>
-</div></section>
-<section id="studio">
-<div class="heading">
-<p class="eyebrow">The writing desk</p>
-<h2>Compose <i>your bouquet.</i></h2>
-<p>Pick up to nine stems, then write a note for the card.</p>
-</div>
-<div class="workspace">
-<div class="preview">
-<canvas width="1200" height="1480" id="card" role="img" aria-label="Your illustrated flower card"></canvas>
-<button class="enlarge" id="view" aria-label="View full card">View card</button>
-</div>
-<div class="picker">
-<div class="section-title"><h3>Choose stems</h3><output id="count" aria-live="polite">5 stems</output></div>
-<div id="choices"></div>
-<div class="tools"><button id="clear">Clear stems</button><button id="restore">Restore arrangement</button></div>
-<fieldset><legend>Paper colour</legend>
-<button data-paper="#fff9ed" aria-pressed="true">Ivory</button>
-<button data-paper="#f7e0de" aria-pressed="false">Rose</button>
-<button data-paper="#dfe8dd" aria-pressed="false">Sage</button>
-</fieldset>
-<label for="note">A little note <span id="chars">0 / 100</span></label>
-<textarea id="note" rows="3" maxlength="100" placeholder="Your message">For all the little things you do.</textarea>
-<label for="signature">Signed <span>optional</span></label>
-<input type="text" id="signature" maxlength="28" placeholder="Your name">
-<button id="review">Preview your card</button>
-<div class="exports">
-<button id="save" class="primary">Save card ↓</button>
-<button id="cutout">Save bouquet ↓</button>
-</div>
-<p id="status" role="status">Save a card with your note or just the flowers on a transparent background. Both are PNGs. Your note stays on this device.</p>
-</div></div>
-<dialog aria-label="Finished flower card"><canvas id="full" width="1200" height="1480" aria-label="Full size illustrated card"></canvas><button id="close">Close ×</button></dialog>
-</section>
-<section id="guide">
-<div class="heading"><p class="eyebrow">From the field</p>
-<h2>Flower <i>notes.</i></h2><p>A little inspiration for choosing your stems.</p></div>
-<div class="plates">
-<article><canvas width="460" height="430" aria-hidden="true"></canvas><h3>Poppy</h3><p>Paper-thin petals in vermilion. A bold way to say, “I’m proud of you.”</p><button data-species="poppy">Add a poppy +</button></article>
-<article><canvas width="460" height="430" aria-hidden="true"></canvas><h3>Cosmos</h3><p>Open pink cups on delicate stems. Pick one for a friend who listens.</p><button data-species="cosmos">Add a cosmos +</button></article>
-<article><canvas width="460" height="430" aria-hidden="true"></canvas><h3>Cornflower</h3><p>A little star of deep blue. Tuck one in for someone starting over.</p><button data-species="cornflower">Add a cornflower +</button></article>
-<article><canvas width="460" height="430" aria-hidden="true"></canvas><h3>Chamomile</h3><p>A buttery centre ringed with white. Send a quiet moment to a busy friend.</p><button data-species="chamomile">Add chamomile +</button></article>
-</div></section>
+  <section class="garden" aria-labelledby="hero-title">
+    <canvas id="border" aria-hidden="true"></canvas>
+    <div class="herbarium-frame" aria-hidden="true"></div>
+    <div class="cover">
+      <p class="edition">Botanical Press · Folio Nº 04 · Est. in Paper</p>
+      <svg class="seal" aria-hidden="true" viewBox="0 0 100 70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M18 19L50 2 82 19V59H18ZM18 19L50 45 82 19M18 59L43 39M82 59L57 39"/>
+        <path fill="var(--cream)" d="M26 26V10H74V26L50 45Z"/>
+        <path d="M49 35Q50 29 48 24M50 32Q55 25 60 28Q54 33 50 32M49 30Q42 25 39 27Q43 31 49 30"/>
+        <path d="M50 18C45 11 43 21 48 21C41 25 51 28 50 23C55 29 58 21 52 21C59 18 52 14 50 18Z" fill="currentColor"/>
+      </svg>
+      <p class="eyebrow">The illustrated florist</p>
+      <h1 id="hero-title">A note<br><i>in bloom.</i></h1>
+      <p class="cover-lead">Gather a handful of pressed wildflowers,<br>tuck in a note and set it on cotton rag paper.</p>
+      <a class="primary" href="#studio">Compose a card <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section id="studio" aria-labelledby="studio-title">
+    <div class="heading">
+      <p class="eyebrow">The writing desk · Specimen press</p>
+      <h2 id="studio-title">Compose <i>your bouquet.</i></h2>
+      <p>Pick up to nine stems, balance the order and write your note for the card.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="preview">
+        <div class="card-mat">
+          <div class="mat-corner tl" aria-hidden="true"></div>
+          <div class="mat-corner tr" aria-hidden="true"></div>
+          <div class="mat-corner bl" aria-hidden="true"></div>
+          <div class="mat-corner br" aria-hidden="true"></div>
+          <canvas width="1200" height="1480" id="card" role="img" aria-label="Your illustrated flower card"></canvas>
+        </div>
+        <div class="preview-meta">
+          <span class="specimen-tag">Specimen Card · 1200 × 1480 px</span>
+          <button class="enlarge" id="view" type="button" aria-label="View full card">Inspect full card</button>
+        </div>
+      </div>
+
+      <div class="picker">
+        <div class="section-title">
+          <h3>Choose stems</h3>
+          <div class="count-wrap">
+            <div id="stem-dots" class="stem-dots" aria-hidden="true"></div>
+            <output id="count" aria-live="polite">5 stems</output>
+          </div>
+        </div>
+
+        <div id="choices"></div>
+
+        <div class="tray-wrap" aria-label="Stems currently in your bouquet">
+          <div class="tray-head">
+            <span>Tied ribbon order</span>
+            <span class="tray-hint">Tap a stem to remove</span>
+          </div>
+          <div id="bouquet-chips" class="bouquet-chips"></div>
+        </div>
+
+        <div class="tools">
+          <button id="undo" type="button" disabled>Undo</button>
+          <button id="shuffle" type="button">Shuffle order</button>
+          <button id="clear" type="button">Clear stems</button>
+          <button id="restore" type="button">Restore default</button>
+        </div>
+
+        <fieldset class="paper-fieldset">
+          <legend>Cotton rag paper</legend>
+          <div class="swatch-row">
+            <button type="button" data-paper="#fff9ed" aria-pressed="true"><i style="background:#fff9ed"></i>Ivory</button>
+            <button type="button" data-paper="#f6e3e0" aria-pressed="false"><i style="background:#f6e3e0"></i>Blush</button>
+            <button type="button" data-paper="#e1eae0" aria-pressed="false"><i style="background:#e1eae0"></i>Sage</button>
+            <button type="button" data-paper="#f0e4cd" aria-pressed="false"><i style="background:#f0e4cd"></i>Parchment</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="style-fieldset">
+          <legend>Note typography</legend>
+          <div class="swatch-row">
+            <button type="button" data-style="italic" aria-pressed="true"><i>Classic italic</i></button>
+            <button type="button" data-style="normal" aria-pressed="false">Pressed roman</button>
+          </div>
+        </fieldset>
+
+        <label for="note">A little note <span id="chars">0 / 100</span></label>
+        <textarea id="note" rows="3" maxlength="100" placeholder="Your message">For all the little things you do.</textarea>
+
+        <label for="signature">Signed <span>optional</span></label>
+        <input type="text" id="signature" maxlength="28" placeholder="Your name">
+
+        <button id="review" type="button">Preview your finished card</button>
+
+        <div class="exports">
+          <button id="save" type="button" class="primary">Save card PNG <span aria-hidden="true">↓</span></button>
+          <button id="cutout" type="button">Save bouquet PNG <span aria-hidden="true">↓</span></button>
+        </div>
+        <p id="status" role="status" aria-live="polite">Save a card with your note or just the flowers on a transparent background. Both are PNGs. Your note stays on this device.</p>
+      </div>
+    </div>
+
+    <dialog aria-label="Finished flower card">
+      <div class="dialog-sheet">
+        <canvas id="full" width="1200" height="1480" aria-label="Full size illustrated card"></canvas>
+        <button id="close" type="button" aria-label="Close card preview">Close ×</button>
+      </div>
+    </dialog>
+  </section>
+
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="heading">
+      <p class="eyebrow">From the field · Pressed specimens</p>
+      <h2 id="guide-title">Herbarium <i>notes.</i></h2>
+      <p>Four meadow wildflowers pressed for reference and one-click addition to your bouquet.</p>
+    </div>
+
+    <div class="plates">
+      <article>
+        <span class="plate-no">Plate I</span>
+        <canvas width="460" height="430" aria-hidden="true"></canvas>
+        <h3>Poppy</h3>
+        <p class="latin">Papaver rhoeas</p>
+        <p>Paper-thin petals in vermilion. A bold way to say, “I’m proud of you.”</p>
+        <span class="meaning">Pride &amp; warmth</span>
+        <button type="button" data-species="poppy">Add a poppy +</button>
+      </article>
+      <article>
+        <span class="plate-no">Plate II</span>
+        <canvas width="460" height="430" aria-hidden="true"></canvas>
+        <h3>Cosmos</h3>
+        <p class="latin">Cosmos bipinnatus</p>
+        <p>Open pink cups on delicate stems. Pick one for a friend who listens.</p>
+        <span class="meaning">Kindness &amp; ease</span>
+        <button type="button" data-species="cosmos">Add a cosmos +</button>
+      </article>
+      <article>
+        <span class="plate-no">Plate III</span>
+        <canvas width="460" height="430" aria-hidden="true"></canvas>
+        <h3>Cornflower</h3>
+        <p class="latin">Centaurea cyanus</p>
+        <p>A little star of deep blue. Tuck one in for someone starting over.</p>
+        <span class="meaning">New beginnings</span>
+        <button type="button" data-species="cornflower">Add a cornflower +</button>
+      </article>
+      <article>
+        <span class="plate-no">Plate IV</span>
+        <canvas width="460" height="430" aria-hidden="true"></canvas>
+        <h3>Chamomile</h3>
+        <p class="latin">Matricaria chamomilla</p>
+        <p>A buttery centre ringed with white. Send a quiet moment to a busy friend.</p>
+        <span class="meaning">Quiet calm</span>
+        <button type="button" data-species="chamomile">Add chamomile +</button>
+      </article>
+    </div>
+  </section>
 </main>
-<footer><span>Petal Post · Independent concept by Sarthak Khedkar</span><a href="#top">Back to top ↑</a></footer>
-</body></html>
+
+<footer>
+  <span>Petal Post · Botanical Press · Independent concept by Sarthak Khedkar</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

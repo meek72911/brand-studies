@@ -1,63 +1,215 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nila Cove • A house on the Konkan coast</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nila Cove — a sun-bleached three-room house and quiet retreat planner on the Konkan coast.">
+<title>Nila Cove · A house on the Konkan coast</title>
 <link rel="stylesheet" href="coast.css">
 <script defer src="stay.js"></script>
 </head>
 <body>
-<header>
-<a href="../index.html">← Gallery</a>
-<a href="#home" class="logo" aria-label="Nila Cove home"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M18 28a22 22 0 0 1 44 0M0 28 Q10 21 20 28T40 28T60 28T80 28 M0 35Q10 28 20 35T40 35T60 35T80 35 M40 4v20M24 12l13 13M56 12 43 25"/></svg>Nila Cove</a>
-<nav><a href="#house">The house</a><a href="#rooms">Rooms ↓</a></nav>
+<header class="site-header">
+  <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> Gallery</a>
+  <a href="#home" class="logo" aria-label="Nila Cove home">
+    <svg viewBox="0 0 80 40" aria-hidden="true">
+      <path d="M18 28a22 22 0 0 1 44 0M0 28Q10 21 20 28T40 28T60 28T80 28M0 35Q10 28 20 35T40 35T60 35T80 35M40 4v20M24 12l13 13M56 12 43 25"/>
+    </svg>
+    <span>Nila Cove</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="#house">The house</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#planner">Plan <span aria-hidden="true">↓</span></a>
+  </nav>
 </header>
+
 <main id="home">
-<section class="hero">
-<img src="coast.webp" alt="Lateen sails cross a sunlit bay framed by palms and tiled roofs.">
-<div><small>Konkan coast &nbsp; / &nbsp; India</small>
-<h1>On cove<br><em>time.</em></h1>
-<a class="visit" href="#rooms">Find your room <span>↓</span></a></div>
-</section>
-<section id="house">
-<small>Life at Nila &nbsp; / &nbsp; 01</small>
-<h2>A three-room house by the Arabian Sea.</h2>
-<p>Wake up to the clatter of breakfast on the verandah. Follow the laterite steps down to the water. When the fishing boats come home, there’s kokum sherbet in the courtyard.</p>
-</section>
-<section id="rooms">
-<small>Staying here &nbsp; / &nbsp; 02</small>
-<h2>Choose your view</h2>
-<div class="stay">
-<div>
-<fieldset><legend>Room</legend>
-<label><input type="radio" name="room" value="0" checked>Garden</label>
-<label><input type="radio" name="room" id="bay" value="1">Bay</label>
-<label><input type="radio" name="room" value="2">Loft</label>
-</fieldset>
-<div aria-live="polite">
-<h3 id="title"></h3>
-<p id="story"></p>
-<b id="facts"></b>
-</div>
-</div>
-<figure>
-<svg id="plan" viewBox="0 0 400 260" aria-hidden="true"></svg>
-<figcaption>Floor plan &nbsp; · &nbsp; Illustrative only</figcaption>
-</figure>
-</div>
-<div class="estimate">
-<label>Length of stay <select id="nights" aria-label="Length of stay"></select></label>
-<output aria-live="polite" id="price"></output>
-</div>
-<section class="itinerary">
-<h3>Plan a few days away</h3>
-<label>Arrival <input id="arrival" type="date"></label>
-<p id="departure" aria-live="polite"></p>
-<table><caption>Compare the same stay for two</caption><thead><tr><th>Room</th><th>Per night</th><th>Stay total</th></tr></thead><tbody id="compare"></tbody></table>
-<button id="itinerary">Save itinerary (.txt) ↓</button>
-</section>
-<p class="note">Sample rates for two, including breakfast. This local planner makes no reservation.</p>
-</section>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-media">
+      <img src="coast.webp" alt="Lateen sails cross a sunlit bay framed by palms and tiled roofs.">
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow">Konkan coast &nbsp;/&nbsp; Maharashtra &nbsp;/&nbsp; 16°12′ N, 73°27′ E</p>
+      <h1>On cove<br><em>time.</em></h1>
+      <p class="hero-lead">A quiet three-room laterite house set above the Arabian Sea, tuned to the tide, the palms, and slow mornings.</p>
+      <div class="hero-actions">
+        <a class="visit" href="#rooms">Find your room <span aria-hidden="true">↓</span></a>
+        <a class="hero-ghost" href="#house">Read monograph</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="house" class="monograph">
+    <div class="monograph-grid">
+      <div class="monograph-head">
+        <p class="section-index">Life at Nila &nbsp;/&nbsp; 01</p>
+        <h2>A three-room house by the Arabian Sea.</h2>
+      </div>
+      <div class="monograph-body">
+        <p class="lead-prose">Wake up to the clatter of breakfast on the verandah. Follow the laterite steps down to the water. When the fishing boats come home, there’s kokum sherbet in the courtyard.</p>
+        <p class="sub-prose">Built with lime-washed stone, Mangalore tiles, and deep shaded overhangs, Nila Cove stays cool without hurry. Every room opens onto its own horizon—frangipani canopy, harbour tide, or evening rafters.</p>
+        <dl class="ledger" aria-label="House overview">
+          <div><dt>Scale</dt><dd>03 Rooms</dd></div>
+          <div><dt>Shoreline</dt><dd>60 m walk</dd></div>
+          <div><dt>Morning</dt><dd>Breakfast included</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <ol class="rhythm" aria-label="Daily rhythm at the house">
+      <li><span class="time">07:00</span><strong>Verandah table</strong><span>Filter coffee, warm pohe, and sea breeze under the eaves.</span></li>
+      <li><span class="time">11:30</span><strong>Laterite steps</strong><span>A quiet descent past the palms to the sheltered cove.</span></li>
+      <li><span class="time">17:45</span><strong>Courtyard dusk</strong><span>Chilled kokum sherbet as lateen sails turn back home.</span></li>
+    </ol>
+  </section>
+
+  <section id="rooms" class="sanctuary">
+    <div class="sanctuary-head">
+      <div>
+        <p class="section-index light">Staying here &nbsp;/&nbsp; 02</p>
+        <h2>Choose your view</h2>
+      </div>
+      <p class="sanctuary-intro">Select a room to inspect its proportions, morning light, and illustrative floor plan.</p>
+    </div>
+
+    <div class="stay">
+      <div class="room-panel">
+        <fieldset class="room-picker">
+          <legend>Room</legend>
+          <label><input type="radio" name="room" value="0" checked><span>Garden</span></label>
+          <label><input type="radio" name="room" id="bay" value="1"><span>Bay</span></label>
+          <label><input type="radio" name="room" value="2"><span>Loft</span></label>
+        </fieldset>
+
+        <div class="room-dossier" aria-live="polite">
+          <p class="room-meta" id="exposure"></p>
+          <h3 id="title"></h3>
+          <p class="room-story" id="story"></p>
+          <p class="room-facts" id="facts"></p>
+          <ul class="room-notes" id="features" aria-label="Room highlights"></ul>
+        </div>
+      </div>
+
+      <figure class="plan-card">
+        <div class="plan-top">
+          <span class="plan-label">Architectural study</span>
+          <span class="plan-scale" id="plan-scale">28 m² · 1:50</span>
+        </div>
+        <svg id="plan" viewBox="0 0 460 290" role="img" aria-labelledby="plan-caption">
+          <defs>
+            <pattern id="draft-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#f2dfb7" stroke-opacity="0.06" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="460" height="290" fill="url(#draft-grid)"/>
+          <!-- Compass -->
+          <g class="compass" transform="translate(422 36)" aria-hidden="true">
+            <circle r="15"/>
+            <path d="M0 -11L4 2H-4Z"/>
+            <text y="26" text-anchor="middle">N</text>
+          </g>
+          <!-- Dynamic architectural group morphed via JS -->
+          <g id="plan-stage">
+            <rect id="p-outer" class="wall-main" x="95" y="42" width="255" height="170"/>
+            <rect id="p-terrace" class="wall-terrace" x="95" y="212" width="255" height="36"/>
+            <rect id="p-bath" class="wall-bath" x="268" y="42" width="82" height="76"/>
+            <rect id="p-shower" class="wall-detail" x="276" y="50" width="32" height="32"/>
+            <circle id="p-basin" class="wall-detail" cx="328" cy="68" r="10"/>
+            <line id="p-window" class="window-line" x1="112" y1="212" x2="210" y2="212"/>
+            <line id="p-hall" class="wall-guide" x1="95" y1="58" x2="268" y2="58"/>
+            <!-- Bed A (left twin or single king) -->
+            <g id="p-bed-a" class="furn-group">
+              <rect id="p-bed-a-frame" class="furn-body" x="114" y="76" width="54" height="96" rx="2"/>
+              <rect id="p-bed-a-pillow" class="furn-pillow" x="120" y="82" width="42" height="17" rx="2"/>
+              <line id="p-bed-a-sheet" class="wall-detail" x1="114" y1="108" x2="168" y2="108"/>
+            </g>
+            <!-- Bed B (right twin for Garden) -->
+            <g id="p-bed-b" class="furn-group">
+              <rect class="furn-body" x="184" y="76" width="54" height="96" rx="2"/>
+              <rect class="furn-pillow" x="190" y="82" width="42" height="17" rx="2"/>
+              <line class="wall-detail" x1="184" y1="108" x2="238" y2="108"/>
+            </g>
+            <!-- Reading nook / desk (shown in Loft) -->
+            <g id="p-nook" class="furn-group">
+              <rect id="p-nook-desk" class="furn-body" x="276" y="80" width="34" height="92" rx="2"/>
+              <circle id="p-nook-lamp" class="wall-detail" cx="293" cy="98" r="5"/>
+            </g>
+            <!-- Side table & chair -->
+            <circle id="p-table" class="wall-detail" cx="302" cy="170" r="19"/>
+            <rect id="p-chair" class="furn-body" x="291" y="132" width="22" height="11" rx="2"/>
+            <!-- Door swing -->
+            <path id="p-door-arc" class="door-arc" d="M95 190A26 26 0 0 1 121 212"/>
+            <!-- Dimension line -->
+            <g id="p-dim" class="dim-group">
+              <line id="p-dim-line" x1="95" y1="266" x2="350" y2="266"/>
+              <line id="p-dim-l" x1="95" y1="260" x2="95" y2="272"/>
+              <line id="p-dim-r" x1="350" y1="260" x2="350" y2="272"/>
+              <text id="p-dim-text" x="222" y="280" text-anchor="middle">28 m² · GROUND FLOOR</text>
+            </g>
+            <text id="p-terrace-label" class="plan-subtext" x="222" y="234" text-anchor="middle">SHADED PATIO</text>
+          </g>
+        </svg>
+        <figcaption id="plan-caption">Floor plan &nbsp;·&nbsp; Illustrative only</figcaption>
+      </figure>
+    </div>
+
+    <div id="planner" class="planner">
+      <div class="planner-bar">
+        <div class="field">
+          <label for="arrival">Arrival</label>
+          <input id="arrival" type="date">
+        </div>
+        <div class="field">
+          <label for="nights">Length of stay</label>
+          <select id="nights" aria-label="Length of stay"></select>
+        </div>
+        <div class="field">
+          <label for="guests">Guests</label>
+          <select id="guests" aria-label="Number of guests">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+          </select>
+        </div>
+        <div class="estimate-total">
+          <span class="estimate-label">Estimated total</span>
+          <output aria-live="polite" id="price"></output>
+        </div>
+      </div>
+
+      <p id="departure" class="departure-line" aria-live="polite"></p>
+      <p id="guest-note" class="validation-note" aria-live="polite"></p>
+
+      <div class="itinerary">
+        <div class="table-wrap">
+          <table>
+            <caption id="compare-caption">Compare the same stay for two</caption>
+            <thead>
+              <tr>
+                <th scope="col">Room</th>
+                <th scope="col">Space</th>
+                <th scope="col">Per night</th>
+                <th scope="col">Stay total</th>
+              </tr>
+            </thead>
+            <tbody id="compare"></tbody>
+          </table>
+        </div>
+        <div class="itinerary-actions">
+          <button type="button" id="itinerary">Save itinerary (.txt) <span aria-hidden="true">↓</span></button>
+          <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <p class="note">Sample rates include verandah breakfast for two. Extra cot available in Bay &amp; Loft for ₹1,500/night. This local planner makes no reservation.</p>
+    </div>
+  </section>
 </main>
-<footer>Independent concept by Sarthak Khedkar <a href="../index.html">Gallery →</a></footer>
-</body></html>
+
+<footer class="site-footer">
+  <span>Independent concept by Sarthak Khedkar</span>
+  <a href="../index.html">Gallery <span aria-hidden="true">→</span></a>
+</footer>
+</body>
+</html>

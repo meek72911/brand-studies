@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f3f2eb">
-  <meta name="description" content="Explore Rillway Traverse 01, an independent all-road bicycle design. Choose a finish, compare two builds and save your build sheet.">
+  <meta name="theme-color" content="#102741">
+  <meta name="description" content="Explore Rillway Traverse 01, an independent all-road bicycle CAD blueprint and custom configurator. Choose a finish, inspect frame geometry, compare two builds and save your build sheet.">
   <title>Rillway — Traverse 01</title>
   <link rel="stylesheet" href="ride.css">
   <script defer src="frame.js"></script>
@@ -13,67 +13,155 @@
 <body>
   <a class="skip" href="#try">Skip to configurator</a>
   <header>
-    <a href="#top" class="mark" aria-label="Rillway home"><svg viewBox="0 0 50 35" aria-hidden="true"><path d="M2 31 22 3h12L14 31Zm17 0L39 3h10L30 31Zm16 0 7-10 6 10Z" fill="currentColor"/></svg>Rillway</a>
-    <nav aria-label="Explore"><a href="#try">Configure</a><a href="#compare">Compare</a><a href="#fit">Find your size</a></nav>
-    <a class="gallery" href="../index.html">← Studio index</a>
+    <a href="#top" class="mark" aria-label="Rillway home">
+      <svg viewBox="0 0 50 35" aria-hidden="true"><path d="M2 31 22 3h12L14 31Zm17 0L39 3h10L30 31Zm16 0 7-10 6 10Z" fill="currentColor"/></svg>
+      <span>Rillway</span>
+    </a>
+    <nav aria-label="Explore">
+      <a href="#try">Blueprint</a>
+      <a href="#compare">Wheelsets</a>
+      <a href="#geometry">Geometry</a>
+      <a href="#fit">Build sheet</a>
+    </nav>
+    <div class="header-meta">
+      <span class="dwg-tag">DWG RW–TRV–01</span>
+      <a class="gallery" href="../index.html">← Studio index</a>
+    </div>
   </header>
+
   <main id="top">
-    <section id="try">
-      <div class="intro">
-        <div class="eyebrow"><span class="slope"></span> All-road series &nbsp; / &nbsp; Model 01</div>
-        <h1>Traverse <em>01</em></h1>
-        <p>One carbon frame for the paved climb and the long way home on gravel.</p>
+    <section id="try" aria-label="Blueprint configurator">
+      <div class="draft-stage">
+        <div class="sheet-bar">
+          <span><strong>SEC A–A</strong> &nbsp;·&nbsp; ELEVATION VIEW &nbsp;·&nbsp; SCALE 1:10</span>
+          <span class="sheet-bar-right" id="sheet-code">SIZE M &nbsp;·&nbsp; T800 CARBON &nbsp;·&nbsp; REV C</span>
+        </div>
+        <figure id="product">
+          <span class="crop tl" aria-hidden="true"></span>
+          <span class="crop tr" aria-hidden="true"></span>
+          <span class="crop bl" aria-hidden="true"></span>
+          <span class="crop br" aria-hidden="true"></span>
+          <div id="frame"></div>
+          <figcaption>
+            <div class="fig-meta">
+              <span class="fig-id">FIG. 01</span>
+              <span id="caption"></span>
+            </div>
+            <div class="stage-tools">
+              <button id="cad-toggle" type="button" aria-pressed="true"><span aria-hidden="true">┼</span> CAD overlay</button>
+              <button id="zoom" type="button" aria-haspopup="dialog"><span aria-hidden="true">⊕</span> Inspect</button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="title-strip">
+          <div><span class="k">MODEL</span><b>Traverse 01</b></div>
+          <div><span class="k">FRAME</span><b>Monocoque Carbon</b></div>
+          <div><span class="k">AXLES</span><b>12×100 / 12×142 mm</b></div>
+          <div><span class="k">BRAKES</span><b>Flat-Mount Disc</b></div>
+          <div><span class="k">CLEARANCE</span><b id="strip-clearance">38 mm</b></div>
+        </div>
       </div>
-      <figure id="product">
-        <div id="frame"></div>
-        <figcaption><span id="caption"></span><button id="zoom" aria-haspopup="dialog"><span aria-hidden="true">⊕</span> Details</button></figcaption>
-      </figure>
-      <div class="config">
-        <fieldset><legend>Finish <output id="colour"></output></legend>
-          <div class="swatches">
-            <label style="--paint:#335a49"><input type="radio" name="paint" value="0" checked aria-label="Alpine pine"></label>
-            <label style="--paint:#d55d32"><input type="radio" name="paint" value="1" aria-label="Kiln orange"></label>
-            <label style="--paint:#b1bfc7"><input type="radio" name="paint" value="2" aria-label="Mist silver"></label>
+
+      <aside class="panel" aria-label="Specification controls">
+        <div class="intro">
+          <div class="eyebrow"><span class="slope"></span> All-road series &nbsp;/&nbsp; Model 01</div>
+          <h1>Traverse <em>01</em></h1>
+          <p>One carbon frame drafted for the paved climb and the long way home on loose gravel.</p>
+        </div>
+
+        <div class="config">
+          <fieldset>
+            <legend>Finish <output id="colour"></output></legend>
+            <div class="swatches">
+              <label style="--paint:#335a49" title="Alpine pine"><input type="radio" name="paint" value="0" checked aria-label="Alpine pine"></label>
+              <label style="--paint:#d55d32" title="Kiln orange"><input type="radio" name="paint" value="1" aria-label="Kiln orange"></label>
+              <label style="--paint:#b1bfc7" title="Mist silver"><input type="radio" name="paint" value="2" aria-label="Mist silver"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Wheelset <a href="#compare">Compare ↓</a></legend>
+            <div class="segment">
+              <label><input type="radio" name="wheel" value="road" checked><span>Road 700c</span></label>
+              <label><input type="radio" name="wheel" value="gravel"><span>Gravel 650b</span></label>
+            </div>
+          </fieldset>
+
+          <div class="quick-geo" aria-live="polite" id="quick-geo"></div>
+          <div id="result" aria-live="polite"></div>
+
+          <div class="price">
+            <b id="price"></b>
+            <span>Concept price</span>
           </div>
-        </fieldset>
-        <fieldset>
-          <legend>Wheelset <a href="#compare">Compare ↓</a></legend>
-          <div class="segment">
-            <label><input type="radio" name="wheel" value="road" checked><span>Road 700c</span></label>
-            <label><input type="radio" name="wheel" value="gravel"><span>Gravel 650b</span></label>
-          </div>
-        </fieldset>
-        <div id="result" aria-live="polite"></div>
-        <div class="price"><b id="price"></b><span>Concept price</span></div>
-        <a class="cta" href="#fit">Choose size &amp; save <span>↓</span></a>
-      </div>
+          <a class="cta" href="#fit">Set size &amp; export SVG <span>↓</span></a>
+        </div>
+      </aside>
     </section>
-    <section id="compare">
+
+    <section id="compare" aria-labelledby="compare-heading">
       <div class="comparison">
-        <div class="eyebrow"><span class="slope"></span> Field notes &nbsp; / &nbsp; Wheelsets</div>
-        <h2>Read the road.</h2>
-        <p>A taller wheel with a smooth centre strip for long days on tarmac. A smaller rim with deeper tread and room for more air on loose ground.</p>
-        <div class="tread"><svg aria-hidden="true" viewBox="0 0 450 157" id="tread"></svg></div>
+        <div class="eyebrow"><span class="slope"></span> Field notes &nbsp;/&nbsp; Wheelsets</div>
+        <h2 id="compare-heading">Read the road.</h2>
+        <p>A taller wheel with a smooth centre strip for long days on tarmac. A smaller rim with deeper shoulder lugs and room for more air volume on loose ground.</p>
+        <div class="tread">
+          <svg aria-hidden="true" viewBox="0 0 450 157" id="tread"></svg>
+        </div>
       </div>
-      <table>
-        <caption class="visually">Road and gravel component comparison</caption>
-        <thead><tr><th scope="col">Build</th><th scope="col">Road</th><th scope="col">Gravel</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Wheel</th><td>700c</td><td>650b</td></tr>
-          <tr><th scope="row">Tyre width</th><td>32 mm</td><td>47 mm</td></tr>
-          <tr><th scope="row">Clearance</th><td>38 mm</td><td>50 mm</td></tr>
-          <tr><th scope="row">Chainring</th><td>42T</td><td>38T</td></tr>
-          <tr><th scope="row">Bike weight</th><td>9.1 kg</td><td>9.7 kg</td></tr>
-          <tr><th scope="row">Price</th><td>₹1,84,000</td><td>₹1,96,000</td></tr>
-          <tr><th scope="row">Select</th><td><button data-build="road">Road</button></td><td><button data-build="gravel">Gravel</button></td></tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <caption class="visually">Road and gravel component comparison</caption>
+          <thead>
+            <tr><th scope="col">Spec</th><th scope="col">Road 700c</th><th scope="col">Gravel 650b</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Wheel</th><td>700c</td><td>650b</td></tr>
+            <tr><th scope="row">Tyre width</th><td>32 mm</td><td>47 mm</td></tr>
+            <tr><th scope="row">Clearance</th><td>38 mm</td><td>50 mm</td></tr>
+            <tr><th scope="row">Chainring</th><td>42T</td><td>38T</td></tr>
+            <tr><th scope="row">Bike weight</th><td>9.1 kg</td><td>9.7 kg</td></tr>
+            <tr><th scope="row">Price</th><td>₹1,84,000</td><td>₹1,96,000</td></tr>
+            <tr><th scope="row">Active</th><td><button type="button" data-build="road">Road</button></td><td><button type="button" data-build="gravel">Gravel</button></td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-    <section id="fit">
-      <div>
-        <div class="eyebrow"><span class="slope"></span> Build sheet &nbsp; / &nbsp; Fit</div>
-        <h2>Set your size.</h2>
-        <p>Use your height for a starting point or select a size below. A test ride is the best way to check reach and comfort.</p>
+
+    <section id="geometry" aria-labelledby="geo-heading">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span class="slope"></span> Frame geometry &nbsp;/&nbsp; Millimeters &amp; degrees</div>
+          <h2 id="geo-heading">Drafted to scale.</h2>
+        </div>
+        <p class="geo-note" id="geo-note" aria-live="polite">Showing Road 700c geometry. Select any frame size row to sync the blueprint overlay.</p>
+      </div>
+      <div class="table-wrap geo-scroll">
+        <table class="geo-table" id="geo-table">
+          <caption class="visually">Traverse 01 frame geometry chart by size</caption>
+          <thead>
+            <tr>
+              <th scope="col">Size</th>
+              <th scope="col">Rider</th>
+              <th scope="col">Stack</th>
+              <th scope="col">Reach</th>
+              <th scope="col">Top tube</th>
+              <th scope="col">Head ∠</th>
+              <th scope="col">Seat ∠</th>
+              <th scope="col">Chainstay</th>
+              <th scope="col">Wheelbase</th>
+              <th scope="col">BB drop</th>
+            </tr>
+          </thead>
+          <tbody id="geo-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="fit" aria-labelledby="fit-heading">
+      <div class="fit-controls">
+        <div class="eyebrow"><span class="slope"></span> Build sheet &nbsp;/&nbsp; Fit</div>
+        <h2 id="fit-heading">Set your size.</h2>
+        <p>Slide to your height for a starting point or pick a frame size directly. A test ride is always the best way to dial reach and stem length.</p>
         <div class="height"><label for="rider">Rider height</label><output for="rider" id="cm"></output></div>
         <input id="rider" type="range" min="150" max="200" value="174">
         <fieldset>
@@ -81,21 +169,41 @@
           <div class="segment" id="sizes"></div>
         </fieldset>
       </div>
+
       <div class="sheet">
-        <div class="eyebrow">Your Traverse 01 <span>RW–01</span></div>
-        <div id="mini" aria-hidden="true"></div>
+        <div class="eyebrow"><span>Engineering build sheet</span><span>RW–TRV–01</span></div>
+        <div class="sheet-frame">
+          <div id="mini" aria-hidden="true"></div>
+        </div>
         <div id="build" aria-live="polite"></div>
-        <button class="cta" id="download">Save build sheet <span>↓</span></button>
-        <small>Illustrated SVG file · Saved locally · No order placed</small>
+        <div class="sheet-specs" id="sheet-specs"></div>
+        <button class="cta" id="download" type="button">Download SVG build sheet <span>↓</span></button>
+        <small>Vector SVG blueprint · Includes full geometry table · Saved locally</small>
         <p id="feedback" role="status"></p>
       </div>
     </section>
   </main>
-  <footer><a class="mark" href="#top">Rillway</a><span>Independent concept by Sarthak Khedkar. All specifications and prices are illustrative.</span><a href="../index.html">← Studio index</a></footer>
+
+  <footer>
+    <a class="mark" href="#top">Rillway</a>
+    <span>Independent concept by Sarthak Khedkar. All specifications and prices are illustrative.</span>
+    <a href="../index.html">← Studio index</a>
+  </footer>
+
   <dialog id="inspect" aria-labelledby="inspect-title">
-    <div class="dialog-head"><h2 id="inspect-title">Frame details</h2><button id="close" aria-label="Close details">×</button></div>
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow">Detail view &nbsp;/&nbsp; Section</span>
+        <h2 id="inspect-title">Frame details</h2>
+      </div>
+      <button id="close" type="button" aria-label="Close details">×</button>
+    </div>
     <div id="detail"></div>
-    <div class="views"><button data-view="0">Drivetrain</button><button data-view="1">Cockpit</button><button data-view="2">Rear hub</button></div>
+    <div class="views">
+      <button type="button" data-view="0">Drivetrain</button>
+      <button type="button" data-view="1">Cockpit</button>
+      <button type="button" data-view="2">Rear hub</button>
+    </div>
     <p id="note" aria-live="polite"></p>
   </dialog>
 </body>

@@ -1,122 +1,265 @@
 <!doctype html>
 <html lang="en-IN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skipshot — Coffee on wheels, Pune</title>
-<meta name="description" content="A little yellow cart with big coffee. Mix a drink, build a ticket and see where the cart rolls next.">
-<link rel="stylesheet" href="cart.css"><script defer src="ticket.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Skipshot — Coffee on wheels, Pune</title>
+  <meta name="description" content="A warm terracotta street cart with big coffee in Pune. Mix a drink, stamp a group ticket, and see where the cart rolls next.">
+  <link rel="stylesheet" href="cart.css">
+  <script defer src="ticket.js"></script>
 </head>
 <body id="top">
-<a class="skip" href="#menu">Skip to drink builder</a>
-<header>
-<a href="../index.html">← Studio index</a>
-<a class="logo" href="#top" aria-label="Skipshot home">Skipshot<i>✦</i></a>
-<nav><a href="#stops">Cart stops</a><a href="#basket">Ticket <b id="counter">0</b></a></nav>
-</header>
-<main>
-<section class="splash">
-<div class="intro">
-<div class="tag"><span></span> Coffee on wheels &nbsp;•&nbsp; Pune</div>
-<h1>Good <br>to go<i>.</i></h1>
-<p>Two wheels, a double shot and a little sunshine for your morning walk.</p>
-<a class="cta" href="#menu">Mix my drink <span aria-hidden="true">↓</span></a>
-</div>
-<svg class="hero-art" aria-hidden="true" viewBox="0 0 630 550" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="var(--cream)">
-<defs>
-<path id="spark" d="M0-36Q3-4 28 0Q4 4 0 36Q-4 5-28 0Q-4-4 0-36" fill="currentColor" stroke="none"/>
-<g id="shoe">
-<path d="M-22-12L-36 26Q-36 36-20 37L82 37C109 36 101-7 82-14Q63-21 30-9L24-17Q8-12-22-12Z" fill="var(--red)"/>
-<path d="M-35 19Q30 27 96 14Q103 36 82 37L-23 37Q-39 36-35 19Z"/>
-<path d="M53 18Q48-16 78-15Q93-13 96 14Z"/>
-<path d="M25-11L31 1M39-14L45-2" stroke="var(--cream)" stroke-width="5"/>
-<circle cx="-9" cy="5" r="7" stroke="none"/>
-</g>
-<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="currentColor" stroke="none"/></pattern>
-</defs>
-<circle cx="309" cy="263" r="232" stroke="none" fill="var(--cream)"/>
-<path d="M113 388Q303 460 500 387Q324 570 113 388" fill="url(#dots)" stroke="none" opacity=".42"/>
-<ellipse cx="320" cy="506" rx="203" ry="9" fill="currentColor" stroke="none"/>
-<use href="#spark" x="106" y="103"/><use href="#spark" x="527" y="350"/>
-<use href="#spark" transform="translate(497 76) scale(.6)"/>
-<use href="#spark" transform="translate(572 295) scale(.45)"/>
-<use href="#spark" transform="translate(66 151) scale(.45)"/>
-<path d="M66 201h75M22 222h74M110 222h20M34 350h102M83 369h27M49 369h12" fill="none"/>
-<g class="hop">
-<path d="M272 324Q255 445 134 394M324 324Q363 317 405 436" fill="none" stroke-width="27"/>
-<use href="#shoe" transform="translate(140 393) rotate(74)"/>
-<use href="#shoe" transform="translate(405 432) rotate(-38)"/>
-<path d="M229 212Q121 208 120 292M353 208Q439 311 484 203" fill="none" stroke-width="22"/>
-<g transform="translate(94 281) rotate(-17)">
-<rect x="10" y="-10" width="52" height="22" rx="11"/>
-<path d="M14 12C-25 31 6 79 24 64Q38 78 48 64Q80 69 75 38Q87 21 56 12Z"/>
-<path d="M75 38Q40 19 43 45Q44 52 54 52M24 64L21 51M48 64L46 57" fill="none" stroke-width="5"/>
-</g>
-<g transform="translate(466 195) rotate(18)">
-<rect x="-8" y="-8" width="54" height="22" rx="11"/>
-<path d="M-2-9Q-34-32-12-57C-32-120 7-116 11-62C31-133 65-110 38-57Q61-63 59-43Q81-26 38-9Z"/>
-<path d="M59-43Q35-45 34-29Q19-23 17-43Q-10-23-12-57M17-43L26-51" stroke-width="5" fill="none"/>
-</g>
-<g transform="rotate(-12 294 230)">
-<path d="M182 133L410 133 386 330Q385 355 293 355T205 330Z" fill="var(--yellow)"/>
-<path d="M186 148L205 330Q209 347 237 347L212 149Z" fill="url(#dots)" stroke="none"/>
-<path d="M174 130L184 98Q297 82 408 98L415 130Z" fill="var(--red)"/>
-<rect x="163" y="119" width="263" height="29" rx="12" fill="var(--red)"/>
-<path d="M178 130H277M291 130H304" fill="none" stroke="var(--cream)" stroke-width="4"/>
-<path d="M189 154Q280 167 402 154" fill="none" stroke-width="4"/>
-<g fill="currentColor" stroke="none"><ellipse cx="286" cy="209" rx="13" ry="28"/><ellipse cx="339" cy="209" rx="13" ry="28"/></g>
-<path d="M269 246Q310 321 361 246M257 251Q262 239 277 239M354 240L368 249" fill="none"/>
-<ellipse cx="251" cy="224" rx="17" ry="9" fill="var(--red)" stroke="none"/>
-<ellipse cx="370" cy="224" rx="13" ry="8" fill="var(--red)" stroke="none"/>
-<text x="297" y="327" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="30" letter-spacing="-1.6" stroke="none" fill="currentColor">Skipshot</text>
-</g>
-</g></svg>
-</section>
-<div class="check"></div>
-<section id="menu">
-<div class="build">
-<p class="tag">01 &nbsp; / &nbsp; The menu</p>
-<h2>Make it yours.</h2>
-<div class="chooser">
-<fieldset id="base">
-<legend>Choose a drink</legend>
-<button data-price="160" aria-pressed="true">Flat white</button>
-<button data-price="180" aria-pressed="false">Mocha</button>
-<button data-price="170" aria-pressed="false">Latte</button>
-</fieldset>
-<p id="flavour">A double ristretto under a silky layer of microfoam.</p>
-<fieldset id="milk"><legend>Choose milk</legend>
-<button data-price="0" aria-pressed="true">Dairy</button>
-<button id="oat" data-price="30" aria-pressed="false">Oat <small>+₹30</small></button>
-<button data-price="40" aria-pressed="false">Almond <small>+₹40</small></button>
-</fieldset>
-<fieldset id="temp"><legend>Serve it</legend>
-<button data-price="0" aria-pressed="true">Hot</button>
-<button data-price="10" aria-pressed="false">Iced <small>+₹10</small></button>
-</fieldset></div>
-<div class="preview">
-<div class="cup" aria-hidden="true"><span></span><strong>✦</strong></div>
-<div aria-live="polite"><h3 id="drink">Hot flat white</h3><p id="recipe">Dairy · 180 ml</p></div>
-</div>
-<button class="cta" id="add">Add to ticket <output id="total">₹160</output></button>
-<div id="notice" role="status"></div>
-</div>
-<div id="basket">
-<div class="receipt">
-<div class="logo">Skipshot<i>✦</i></div>
-<p class="tag">Your ticket</p>
-<div id="items"></div>
-<div class="sum">Total <output id="sum" aria-live="polite">₹0</output></div>
-<button id="save" disabled>Save ticket ↓</button>
-<p class="fine">Download a text file to keep your picks.<br>Sample menu · No order or payment</p>
-</div>
-</div></section>
-<section id="stops">
-<div><p class="tag">02 &nbsp; / &nbsp; The weekly loop</p><h2>Find the cart.</h2></div>
-<div class="route">
-<div><b>Tue – Fri</b> Prabhat Road <small>7 – 11 am</small></div>
-<div><b>Sat – Sun</b> Koregaon Park <small>8 am – 1 pm</small></div>
-<div><b>Monday</b> Off the road <small>Rest day</small></div>
-</div></section>
-</main>
-<footer><span>Independent concept by Sarthak Khedkar · Fictional cart &amp; stops</span><a href="#top">Back up ↑</a></footer>
-</body></html>
+  <a class="skip" href="#menu">Skip to drink builder</a>
+
+  <header class="site-header">
+    <a class="back-link" href="../index.html">← Studio index</a>
+    <a class="logo" href="#top" aria-label="Skipshot home">Skipshot<i aria-hidden="true">✦</i></a>
+    <nav aria-label="Primary">
+      <a class="nav-link" href="#stops">Cart stops</a>
+      <a class="ticket-pill" href="#basket">Ticket <b id="counter">0</b></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="splash" aria-labelledby="hero-title">
+      <div class="intro">
+        <div class="stamp-tag">
+          <span aria-hidden="true"></span>
+          Coffee on wheels &nbsp;•&nbsp; Pune &nbsp;•&nbsp; Issue 07
+        </div>
+        <h1 id="hero-title">Good <br>to go<i>.</i></h1>
+        <p>Two wheels, a double ristretto, and sunlit espresso poured fresh on your morning walk.</p>
+        <div class="intro-actions">
+          <a class="cta" href="#menu">Mix my drink <span aria-hidden="true">↓</span></a>
+          <span class="morning-note">7 AM – 1 PM · Fresh batch daily</span>
+        </div>
+      </div>
+
+      <svg class="hero-art" aria-hidden="true" viewBox="0 0 630 550" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="var(--cream)">
+        <defs>
+          <path id="spark" d="M0-36Q3-4 28 0Q4 4 0 36Q-4 5-28 0Q-4-4 0-36" fill="var(--yellow)" stroke="currentColor" stroke-width="4"/>
+          <g id="shoe">
+            <path d="M-22-12L-36 26Q-36 36-20 37L82 37C109 36 101-7 82-14Q63-21 30-9L24-17Q8-12-22-12Z" fill="var(--red)"/>
+            <path d="M-35 19Q30 27 96 14Q103 36 82 37L-23 37Q-39 36-35 19Z"/>
+            <path d="M53 18Q48-16 78-15Q93-13 96 14Z"/>
+            <path d="M25-11L31 1M39-14L45-2" stroke="var(--cream)" stroke-width="5"/>
+            <circle cx="-9" cy="5" r="7" stroke="none"/>
+          </g>
+          <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.5" fill="currentColor" stroke="none"/>
+          </pattern>
+        </defs>
+        <circle cx="309" cy="263" r="232" stroke="var(--espresso)" stroke-width="3" fill="var(--cream-deep)"/>
+        <circle cx="309" cy="263" r="208" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 10" fill="none" opacity="0.55"/>
+        <path d="M113 388Q303 460 500 387Q324 570 113 388" fill="url(#dots)" stroke="none" opacity=".32"/>
+        <ellipse cx="320" cy="506" rx="203" ry="9" fill="currentColor" stroke="none"/>
+        <use href="#spark" x="106" y="103"/>
+        <use href="#spark" x="527" y="350"/>
+        <use href="#spark" transform="translate(497 76) scale(.6)"/>
+        <use href="#spark" transform="translate(572 295) scale(.45)"/>
+        <use href="#spark" transform="translate(66 151) scale(.45)"/>
+        <path d="M66 201h75M22 222h74M110 222h20M34 350h102M83 369h27M49 369h12" fill="none" opacity="0.65"/>
+        <g class="hop">
+          <path d="M272 324Q255 445 134 394M324 324Q363 317 405 436" fill="none" stroke-width="27"/>
+          <use href="#shoe" transform="translate(140 393) rotate(74)"/>
+          <use href="#shoe" transform="translate(405 432) rotate(-38)"/>
+          <path d="M229 212Q121 208 120 292M353 208Q439 311 484 203" fill="none" stroke-width="22"/>
+          <g transform="translate(94 281) rotate(-17)">
+            <rect x="10" y="-10" width="52" height="22" rx="11"/>
+            <path d="M14 12C-25 31 6 79 24 64Q38 78 48 64Q80 69 75 38Q87 21 56 12Z"/>
+            <path d="M75 38Q40 19 43 45Q44 52 54 52M24 64L21 51M48 64L46 57" fill="none" stroke-width="5"/>
+          </g>
+          <g transform="translate(466 195) rotate(18)">
+            <rect x="-8" y="-8" width="54" height="22" rx="11"/>
+            <path d="M-2-9Q-34-32-12-57C-32-120 7-116 11-62C31-133 65-110 38-57Q61-63 59-43Q81-26 38-9Z"/>
+            <path d="M59-43Q35-45 34-29Q19-23 17-43Q-10-23-12-57M17-43L26-51" stroke-width="5" fill="none"/>
+          </g>
+          <g transform="rotate(-12 294 230)">
+            <path d="M182 133L410 133 386 330Q385 355 293 355T205 330Z" fill="var(--yellow)"/>
+            <path d="M186 148L205 330Q209 347 237 347L212 149Z" fill="url(#dots)" stroke="none"/>
+            <path d="M174 130L184 98Q297 82 408 98L415 130Z" fill="var(--red)"/>
+            <rect x="163" y="119" width="263" height="29" rx="12" fill="var(--red)"/>
+            <path d="M178 130H277M291 130H304" fill="none" stroke="var(--cream)" stroke-width="4"/>
+            <path d="M189 154Q280 167 402 154" fill="none" stroke-width="4"/>
+            <g fill="currentColor" stroke="none">
+              <ellipse cx="286" cy="209" rx="13" ry="28"/>
+              <ellipse cx="339" cy="209" rx="13" ry="28"/>
+            </g>
+            <path d="M269 246Q310 321 361 246M257 251Q262 239 277 239M354 240L368 249" fill="none"/>
+            <ellipse cx="251" cy="224" rx="17" ry="9" fill="var(--red)" stroke="none"/>
+            <ellipse cx="370" cy="224" rx="13" ry="8" fill="var(--red)" stroke="none"/>
+            <text x="297" y="327" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="30" letter-spacing="-1.6" stroke="none" fill="currentColor">Skipshot</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <div class="zine-band" aria-hidden="true">
+      <div class="zine-strip">
+        <span>PRABHAT ROAD</span><b>✦</b>
+        <span>DOUBLE RISTRETTO</span><b>✦</b>
+        <span>OAT &amp; ALMOND MILK</span><b>✦</b>
+        <span>KOREGAON PARK</span><b>✦</b>
+        <span>SMALL BATCH ROAST</span><b>✦</b>
+        <span>PUNE ZINE NO. 07</span><b>✦</b>
+      </div>
+    </div>
+
+    <section id="menu" aria-labelledby="menu-title">
+      <div class="build">
+        <p class="section-tag">01 &nbsp;/&nbsp; The Espresso Counter</p>
+        <h2 id="menu-title">Make it yours.</h2>
+
+        <div class="chooser">
+          <fieldset id="base">
+            <legend>Choose a drink</legend>
+            <button type="button" data-price="160" aria-pressed="true">Flat white</button>
+            <button type="button" data-price="180" aria-pressed="false">Mocha</button>
+            <button type="button" data-price="170" aria-pressed="false">Latte</button>
+          </fieldset>
+          <p id="flavour">A double ristretto under a silky layer of microfoam.</p>
+
+          <fieldset id="size">
+            <legend>Pick a size</legend>
+            <button type="button" data-price="-20" data-scale="0.82" data-ml="-40" aria-pressed="false">Small <small>−₹20</small></button>
+            <button type="button" data-price="0" data-scale="1" data-ml="0" aria-pressed="true">Regular</button>
+            <button type="button" data-price="30" data-scale="1.18" data-ml="60" aria-pressed="false">Large <small>+₹30</small></button>
+          </fieldset>
+
+          <fieldset id="milk">
+            <legend>Choose milk</legend>
+            <button type="button" data-price="0" aria-pressed="true">Dairy</button>
+            <button type="button" id="oat" data-price="30" aria-pressed="false">Oat <small>+₹30</small></button>
+            <button type="button" data-price="40" aria-pressed="false">Almond <small>+₹40</small></button>
+          </fieldset>
+
+          <fieldset id="temp">
+            <legend>Serve it</legend>
+            <button type="button" data-price="0" aria-pressed="true">Hot</button>
+            <button type="button" data-price="10" aria-pressed="false">Iced <small>+₹10</small></button>
+          </fieldset>
+
+          <div class="name-field">
+            <label for="order-name">Cup label for group orders <span>(optional)</span></label>
+            <input id="order-name" type="text" maxlength="22" placeholder="e.g. Rohan, Meera, Kabir…" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="preview" id="cup-preview">
+          <div class="cup-stage" aria-hidden="true">
+            <svg id="live-cup" viewBox="0 0 140 165" width="126" height="148">
+              <defs>
+                <clipPath id="cup-body-clip">
+                  <path d="M30 56 L110 56 L98 148 Q97 154 70 154 Q43 154 42 148 Z"/>
+                </clipPath>
+              </defs>
+              <!-- Hot Steam -->
+              <g class="steam" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round">
+                <path d="M52 38 Q46 28 54 18"/>
+                <path d="M70 36 Q64 24 72 12"/>
+                <path d="M88 38 Q82 28 90 18"/>
+              </g>
+              <!-- Iced Straw -->
+              <g class="straw">
+                <path d="M82 52 L98 10 L108 13 L92 54 Z" fill="var(--red)" stroke="var(--espresso)" stroke-width="3.5" stroke-linejoin="round"/>
+              </g>
+              <!-- Cup body scaling group -->
+              <g class="cup-scale" transform-origin="70 152">
+                <!-- Shadow -->
+                <ellipse cx="70" cy="156" rx="34" ry="5" fill="var(--espresso)" opacity="0.16"/>
+                <!-- Liquid interior clipped -->
+                <g clip-path="url(#cup-body-clip)">
+                  <rect id="cup-milk-layer" x="25" y="54" width="90" height="42" fill="#fbf3df"/>
+                  <rect id="cup-brew-layer" x="25" y="84" width="90" height="72" fill="#9a5228"/>
+                  <rect id="cup-foam-layer" x="25" y="54" width="90" height="16" fill="#fffaf0"/>
+                  <!-- Ice cubes for iced drinks -->
+                  <g class="ice-cubes" opacity="0">
+                    <rect x="44" y="66" width="18" height="16" rx="4" transform="rotate(-12 53 74)" fill="#ffffffcc" stroke="var(--espresso)" stroke-width="2.5"/>
+                    <rect x="70" y="72" width="19" height="17" rx="4" transform="rotate(14 79 80)" fill="#ffffffcc" stroke="var(--espresso)" stroke-width="2.5"/>
+                    <rect x="55" y="88" width="16" height="14" rx="3" transform="rotate(6 63 95)" fill="#ffffffaa" stroke="var(--espresso)" stroke-width="2"/>
+                  </g>
+                </g>
+                <!-- Kraft belly band -->
+                <path d="M35 98 L105 98 L101 128 L39 128 Z" fill="var(--yellow)" stroke="var(--espresso)" stroke-width="3.5" stroke-linejoin="round"/>
+                <text x="70" y="118" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="700" fill="var(--espresso)">✦</text>
+                <!-- Cup outline -->
+                <path d="M30 56 L110 56 L98 148 Q97 154 70 154 Q43 154 42 148 Z" fill="none" stroke="var(--espresso)" stroke-width="4.5" stroke-linejoin="round"/>
+                <!-- Lid -->
+                <path class="lid-top" d="M26 56 L32 42 Q70 36 108 42 L114 56 Z" fill="var(--red)" stroke="var(--espresso)" stroke-width="4" stroke-linejoin="round"/>
+                <rect class="lid-rim" x="22" y="51" width="96" height="10" rx="5" fill="var(--red)" stroke="var(--espresso)" stroke-width="4"/>
+              </g>
+            </svg>
+          </div>
+          <div class="preview-meta" aria-live="polite">
+            <span class="preview-chip" id="cup-badge">REGULAR · HOT</span>
+            <h3 id="drink">Hot flat white</h3>
+            <p id="recipe">Dairy · 180 ml</p>
+          </div>
+        </div>
+
+        <div class="builder-actions">
+          <button type="button" class="cta cta-add" id="add">
+            <span>Add to ticket</span>
+            <output id="total">₹160</output>
+          </button>
+          <div id="notice" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <aside id="basket" aria-label="Your group ticket">
+        <div class="receipt">
+          <div class="ticket-stamp" aria-hidden="true">NO. 042</div>
+          <div class="receipt-head">
+            <div class="logo">Skipshot<i aria-hidden="true">✦</i></div>
+            <p class="section-tag">Group Order Ticket</p>
+          </div>
+
+          <div id="items"></div>
+
+          <div class="sum">
+            <span>Total</span>
+            <output id="sum" aria-live="polite">₹0</output>
+          </div>
+
+          <div class="receipt-actions">
+            <button type="button" id="save" disabled>Save ticket (.txt) ↓</button>
+            <button type="button" id="clear-ticket" class="btn-clear" hidden>Clear ticket</button>
+          </div>
+
+          <p class="fine">Download a text receipt to keep your group’s picks.<br>Sample menu · No order or payment</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="stops" aria-labelledby="stops-title">
+      <div class="stops-intro">
+        <p class="section-tag">02 &nbsp;/&nbsp; The Weekly Loop</p>
+        <h2 id="stops-title">Find the cart.</h2>
+        <p class="stops-sub">Same espresso dialled in every morning across two sunlit corners of Pune.</p>
+      </div>
+      <div class="route">
+        <div class="route-stop">
+          <span class="route-day">Tue – Fri</span>
+          <span class="route-place">Prabhat Road <small>Near Lane 6 banyan tree</small></span>
+          <span class="route-time">7 – 11 am</span>
+        </div>
+        <div class="route-stop">
+          <span class="route-day">Sat – Sun</span>
+          <span class="route-place">Koregaon Park <small>North Main Road corner</small></span>
+          <span class="route-time">8 am – 1 pm</span>
+        </div>
+        <div class="route-stop route-off">
+          <span class="route-day">Monday</span>
+          <span class="route-place">Off the road <small>Roasting &amp; rest day</small></span>
+          <span class="route-stamp">Closed</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Independent concept by Sarthak Khedkar · Fictional Pune cart &amp; stops</span>
+    <a href="#top">Back up ↑</a>
+  </footer>
+</body>
+</html>
